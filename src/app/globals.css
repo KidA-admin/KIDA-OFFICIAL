@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #111111;
+  --color-paper: #ffffff;
+  --color-soft: #f5f5f3;
+  --color-soft-warm: #f4f7ff;
+  --color-muted: #777775;
+  --color-line: #d7d7d4;
+  --color-brand: #0b57f0;
+  --color-brand-2: #3777ff;
+
+  --font-sans:
+    Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
+}
+
+:root {
+  --ink: #111111;
+  --paper: #ffffff;
+  --soft: #f5f5f3;
+  --soft-warm: #f4f7ff;
+  --muted: #777775;
+  --line: #d7d7d4;
+  --brand: #0b57f0;
+  --brand-2: #3777ff;
+  --header-h: 76px;
+  --edge: clamp(24px, 5vw, 72px);
+  --wrap: 960px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  letter-spacing: normal;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #fff;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background: #fff;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  word-break: keep-all;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+
+p,
+li,
+dd {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+body.is-menu-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(11, 87, 240, 0.34);
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: min(var(--wrap), calc(100% - var(--edge) * 2));
+  margin-inline: auto;
+}
+
+.accent {
+  color: var(--brand);
+}
+
+.section-kicker {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--brand);
+}
+
+.section-kicker span {
+  color: #8a8a88;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.press:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
