@@ -27,12 +27,12 @@ export function Footer() {
           <span className="block text-[#777]">
             <T copy={footer.inquiry} />
           </span>
-          <a href="mailto:creative@kid-a.co.kr" className="block text-[22px] font-extrabold">
+          <a href="mailto:creative@kid-a.co.kr" className="block font-h5-sb-24">
             creative@kid-a.co.kr
           </a>
           <a
             href="#contact"
-            className="press inline-flex mt-4 px-5 py-2 border border-white rounded-full text-base"
+            className="press inline-flex mt-4 px-5 py-2 border border-white rounded-full font-h6-b-16"
           >
             <T copy={footer.contactCta} />
           </a>
@@ -53,13 +53,13 @@ export function Footer() {
               idx === footer.sites.length - 1 ? "max-md:border-b-0" : ""
             }`}
           >
-            <span className="font-extrabold">{site.name}</span>
-            <i className="text-[var(--brand)] not-italic">↗</i>
+            <span className="font-b1-b-14">{site.name}</span>
+            <i className="color-point not-italic">↗</i>
           </a>
         ))}
       </div>
 
-      <div className="mt-4 text-[#b3b3b3] text-base leading-[1.8]">
+      <div className="mt-4 text-[#b3b3b3] font-b3-r-14">
         <b>키드에이 주식회사</b>{"　|　"}대표 최광수{"　|　"}사업자등록번호 786-86-03838
         <br />
         통신판매업 신고 제 2026-서울강동-0037호

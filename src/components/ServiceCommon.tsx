@@ -32,13 +32,10 @@ export function ServiceHead({
           <T copy={category} />
         </span>
       </div>
-      <h2
-        className="my-[6px_34px] font-black leading-tight text-[var(--ink)]"
-        style={{ fontSize: "clamp(58px,6vw,84px)" }}
-      >
+      <h2 className="my-[6px_34px] color-strong font-h1-b-72 max-md:font-h3-b-48">
         <T copy={title} />
       </h2>
-      <p className="mb-[38px] text-[#555] text-[22px] leading-[1.6] font-bold max-md:text-[19px]">
+      <p className="mb-[38px] text-[#555] font-h5-sb-24 max-md:font-h6-b-16">
         <span>
           <T copy={desc} />
         </span>
@@ -64,15 +61,16 @@ export function ServiceHead({
           gap: 38px;
           min-width: 245px;
           padding: 12px 14px;
-          border: 1px solid var(--line);
+          border: 1px solid var(--border-default);
           border-radius: 13px;
           background: #f2f2f0;
-          font-size: 20px;
-          font-weight: 800;
+          font-size: var(--fs-h5);
+          line-height: var(--lh-h5);
+          font-weight: var(--fw-h5);
           transition: 0.3s var(--ease);
         }
         .site-pill:hover {
-          border-color: var(--brand);
+          border-color: var(--color-text-point);
           transform: translateY(-3px);
         }
         .site-pill .go {
@@ -103,8 +101,8 @@ export function ValueCards({
           className="p-[34px_30px] min-h-[190px] rounded-[20px] bg-white shadow-[0_14px_42px_rgba(0,0,0,0.07)] max-md:min-h-0"
           delay={i * 80}
         >
-          <h3 className="m-0 text-[var(--brand)] text-[26px]">{t(item.title)}</h3>
-          <p className="mt-[22px] text-[#777] leading-[1.65]">{t(item.body)}</p>
+          <h3 className="m-0 color-point font-h5-sb-24">{t(item.title)}</h3>
+          <p className="mt-[22px] text-[#777] font-b3-r-14">{t(item.body)}</p>
         </Reveal>
       ))}
     </div>

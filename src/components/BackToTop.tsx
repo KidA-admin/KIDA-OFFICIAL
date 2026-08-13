@@ -24,7 +24,7 @@ export function BackToTop() {
       type="button"
       aria-label="맨 위로 이동"
       onClick={scrollTop}
-      className={`press fixed right-6 bottom-6 z-[80] grid h-[52px] w-[52px] place-items-center rounded-full border-0 bg-[var(--brand)] text-white shadow-[0_12px_30px_rgba(11,87,240,0.3)] transition duration-300 ${
+      className={`press fixed right-6 bottom-6 z-[80] grid h-[52px] w-[52px] place-items-center rounded-full border-0 color-bg-point text-white shadow-[0_12px_30px_rgba(0,80,240,0.3)] transition duration-300 ${
         visible ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-3.5"
       }`}
     >

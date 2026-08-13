@@ -9,7 +9,7 @@ import { useLanguage } from "./LanguageProvider";
 const bgGradients = [
   "linear-gradient(135deg,#0f172a,#475569)",
   "linear-gradient(135deg,#78716c,#e7e5e4)",
-  "linear-gradient(135deg,#1e293b,#0b57f0)",
+  "linear-gradient(135deg,#1e293b,#0050f0)",
   "linear-gradient(135deg,#1c1917,#525252)",
 ];
 
@@ -44,8 +44,8 @@ export function Timehaus() {
               }}
             >
               <div className="editorial-copy">
-                <TH copy={card.title} as="h3" className="m-0 text-[32px] leading-tight" />
-                <p className="mt-2.5 text-[#eee] leading-[1.6]">{t(card.body)}</p>
+                <TH copy={card.title} as="h3" className="m-0 font-h4-b-32" />
+                <p className="mt-2.5 text-[#eee] font-b3-r-14">{t(card.body)}</p>
               </div>
             </a>
           </Reveal>

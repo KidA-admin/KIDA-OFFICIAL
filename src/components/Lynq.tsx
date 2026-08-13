@@ -20,10 +20,8 @@ export function Lynq() {
         siteLabel={lynq.siteLabel}
       />
 
-      <div
-        className="grid gap-[100px] items-center mt-[54px] max-md:grid-cols-1 max-md:gap-10"
-        style={{ gridTemplateColumns: "0.82fr 1.18fr" }}
-      >
+      <div className="grid gap-[100px] items-center mt-[54px] grid-cols-[0.82fr_1.18fr] max-[900px]:grid-cols-1 max-[900px]:gap-10">
+
         <div className="grid gap-0">
           {lynq.steps.map((step, i) => (
             <Reveal
@@ -32,7 +30,7 @@ export function Lynq() {
               className="lynq-step"
               delay={i * 100}
             >
-              <h3 className="m-0 text-[22px]">{t(step.title)}</h3>
+              <h3 className="m-0 font-h5-sb-24">{t(step.title)}</h3>
               <p className="mt-[5px] text-[#777]">{t(step.body)}</p>
             </Reveal>
           ))}
@@ -72,18 +70,18 @@ export function Lynq() {
           width: 13px;
           height: 13px;
           border-radius: 50%;
-          background: var(--brand);
+          background: var(--color-text-point);
           transition: 0.35s var(--ease);
         }
         :global(.lynq-step:hover::before) {
-          box-shadow: 0 0 0 10px rgba(11, 87, 240, 0.12);
+          box-shadow: 0 0 0 10px rgba(0,80,240, 0.12);
         }
         .phone-orbit {
           position: absolute;
           width: 520px;
           max-width: 94%;
           aspect-ratio: 1;
-          border: 1px solid rgba(11, 87, 240, 0.6);
+          border: 1px solid rgba(0,80,240, 0.6);
           border-radius: 50%;
           animation: orbitTurn 20s linear infinite;
         }
@@ -95,12 +93,13 @@ export function Lynq() {
           width: 12px;
           height: 12px;
           border-radius: 50%;
-          background: var(--brand);
-          box-shadow: 0 0 20px rgba(11, 87, 240, 0.82);
+          background: var(--color-text-point);
+          box-shadow: 0 0 20px rgba(0,80,240, 0.82);
         }
         .phone-stack {
           position: relative;
           width: 330px;
+          max-width: 100%;
           height: 590px;
         }
         .phone-ghost,
@@ -152,7 +151,7 @@ export function Lynq() {
         @keyframes orbitTurn {
           to { transform: rotate(360deg); }
         }
-        @media (max-width: 640px) {
+        @media (max-width: 900px) {
           .phone-scene {
             min-height: 600px !important;
           }
@@ -165,6 +164,21 @@ export function Lynq() {
           }
           .phone-orbit {
             width: 440px;
+          }
+        }
+        @media (max-width: 420px) {
+          .phone-stack {
+            width: 240px;
+            height: 440px;
+          }
+          .phone-orbit {
+            width: 360px;
+          }
+          .phone-ghost.one {
+            transform: translate(36px, -22px) rotate(5deg);
+          }
+          .phone-ghost.two {
+            transform: translate(-30px, 8px) rotate(-4deg);
           }
         }
       `}</style>

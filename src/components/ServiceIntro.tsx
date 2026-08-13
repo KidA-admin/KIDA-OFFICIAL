@@ -30,10 +30,7 @@ export function ServiceIntro() {
         inView ? "is-inview" : ""
       }`}
     >
-      <h2
-        className="relative z-[1] m-0 leading-tight"
-        style={{ fontSize: "clamp(48px,6vw,76px)" }}
-      >
+      <h2 className="relative z-[1] m-0 font-h1-b-72 max-md:font-h3-b-48">
         <span>{serviceIntro[lang]}</span>
         <span className="accent">
           {serviceIntro.accent[lang]}
@@ -52,7 +49,7 @@ export function ServiceIntro() {
           background: radial-gradient(
             circle at 50% 50%,
             rgba(72, 125, 255, 0.5) 0,
-            rgba(11, 87, 240, 0.31) 18%,
+            rgba(0,80,240, 0.31) 18%,
             rgba(7, 35, 98, 0.18) 38%,
             transparent 66%
           );
@@ -68,7 +65,7 @@ export function ServiceIntro() {
           top: 50%;
           width: min(820px, 76vw);
           aspect-ratio: 1;
-          border: 1px solid rgba(11, 87, 240, 0.38);
+          border: 1px solid rgba(0,80,240, 0.38);
           border-radius: 50%;
           pointer-events: none;
           transform: translate(-50%, -50%) scale(0.64);
@@ -112,9 +109,6 @@ export function ServiceIntro() {
         @media (max-width: 640px) {
           .service-intro {
             min-height: 260px !important;
-          }
-          .service-intro h2 {
-            font-size: 42px !important;
           }
         }
       `}</style>

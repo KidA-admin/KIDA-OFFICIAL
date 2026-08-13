@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { method } from "@/lib/i18n";
 import { useLanguage } from "./LanguageProvider";
+import { TH } from "./T";
+
+const AtomOrbit = dynamic(() => import("./AtomOrbit"), { ssr: false });
 
 export function Method() {
   const { t } = useLanguage();
@@ -13,22 +17,39 @@ export function Method() {
   const [glowOpacity, setGlowOpacity] = useState(0.38);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!visible) return;
-        const idx = cardRefs.current.indexOf(visible.target as HTMLElement);
-        if (idx >= 0) {
-          setActiveIndex(idx);
-          setGlowY((visible.target as HTMLElement).offsetTop);
+    let ticking = false;
+    const pickActive = () => {
+      let activeIdx = 0;
+      // Rule: as soon as a card's top scrolls above the viewport top,
+      // the NEXT card becomes active. The last card whose top exited + 1 = active.
+      for (let i = 0; i < cardRefs.current.length; i++) {
+        const card = cardRefs.current[i];
+        if (!card) continue;
+        const rect = card.getBoundingClientRect();
+        if (rect.top < 0) {
+          activeIdx = Math.min(i + 1, cardRefs.current.length - 1);
         }
-      },
-      { rootMargin: "-30% 0px -35% 0px", threshold: [0.15, 0.35, 0.6] },
-    );
-    cardRefs.current.forEach((card) => card && observer.observe(card));
-    return () => observer.disconnect();
+      }
+      setActiveIndex((prev) => (prev === activeIdx ? prev : activeIdx));
+      const activeCard = cardRefs.current[activeIdx];
+      if (activeCard) {
+        const nextGlowY = activeCard.offsetTop;
+        setGlowY((prev) => (prev === nextGlowY ? prev : nextGlowY));
+      }
+      ticking = false;
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(pickActive);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -52,24 +73,15 @@ export function Method() {
   }, []);
 
   return (
-    <section id="company" className="relative bg-[#111] text-white">
-      <div
-        className="wrap grid gap-[110px] py-[100px_140px] max-md:gap-[50px] max-md:grid-cols-1"
-        style={{ gridTemplateColumns: "0.8fr 1.2fr" }}
-      >
-        <div
-          className="self-start h-max pt-20 sticky max-md:relative max-md:top-auto max-md:pt-0"
-          style={{ top: "calc(var(--header-h) + 90px)" }}
-        >
-          <h2
-            className="m-0 font-[850] leading-tight"
-            style={{ fontSize: "clamp(54px,6vw,82px)" }}
-          >
+    <section id="company" className="relative bg-black text-white overflow-hidden">
+      <div className="method-grid wrap grid gap-[110px] py-[100px_140px] max-[900px]:gap-[50px]">
+        <div className="self-start h-max pt-20 sticky top-[calc(var(--header-h)+90px)] max-[900px]:relative max-[900px]:top-auto max-[900px]:pt-0">
+          <h2 className="m-0 font-h1-b-72 max-[900px]:font-h3-b-48">
             {method.title.map((word, i) => (
               <span
                 key={i}
-                className={`block max-md:inline max-md:after:content-['\\_'] ${
-                  word.accent ? "text-[var(--brand)]" : ""
+                className={`block m-4 max-[900px]:m-2 ${
+                  word.accent ? "color-point" : ""
                 }`}
               >
                 {t({ kr: word.kr, en: word.en })}
@@ -88,7 +100,7 @@ export function Method() {
               height: 520,
               top: 0,
               background:
-                "radial-gradient(circle at 52% 45%,rgba(11,87,240,0.32),rgba(11,87,240,0.09) 30%,transparent 70%)",
+                "radial-gradient(circle at 52% 45%,rgba(0,80,240,0.32),rgba(0,80,240,0.09) 30%,transparent 70%)",
               transform: `translateY(${glowY}px)`,
               opacity: glowOpacity,
             }}
@@ -101,15 +113,15 @@ export function Method() {
             className={`method-card mission-card ${activeIndex === 0 ? "is-active" : ""}`}
           >
             <div className="core-orbit">
-              <div className="orbit-ring" />
-              <img className="orbit-image" src="/3d-preview.png" alt="" />
-              <div className="orbit-node" />
+              <AtomOrbit />
             </div>
             <span className="method-en">{method.mission.en}</span>
-            <h3 className="mt-1 mb-1.5 text-[26px]">{t(method.mission.title)}</h3>
-            <p className="mx-auto max-w-[38ch] text-[#ddd]">
-              {t(method.mission.body)}
-            </p>
+            <h3 className="mt-1 mb-1.5 font-h5-sb-24">{t(method.mission.title)}</h3>
+            <TH
+              copy={method.mission.body}
+              as="p"
+              className="mx-auto max-w-[38ch] text-[#ddd]"
+            />
           </article>
           {method.cards.map((card, i) => {
             const idx = i + 1;
@@ -121,9 +133,9 @@ export function Method() {
                 }}
                 className={`method-card ${activeIndex === idx ? "is-active" : ""}`}
               >
-                <h3 className="m-0 text-[48px] leading-tight">{t(card.title)}</h3>
+                <h3 className="m-0 font-h3-b-48 max-[900px]:font-h4-b-32">{t(card.title)}</h3>
                 <span className="pill">{t(card.pill)}</span>
-                <p className="max-w-[38ch] mt-[22px]">{t(card.body)}</p>
+                <TH copy={card.body} as="p" className="max-w-[38ch] mt-[22px]" />
               </article>
             );
           })}
@@ -131,6 +143,14 @@ export function Method() {
       </div>
 
       <style jsx>{`
+        :global(.method-grid) {
+          grid-template-columns: 0.8fr 1.2fr;
+        }
+        @media (max-width: 900px) {
+          :global(.method-grid) {
+            grid-template-columns: 1fr;
+          }
+        }
         .method-card {
           position: relative;
           z-index: 1;
@@ -142,14 +162,17 @@ export function Method() {
           background: #282828;
           color: #747474;
           transition:
-            color 0.7s var(--ease),
-            border-color 0.7s var(--ease),
-            background 0.7s var(--ease),
-            transform 0.7s var(--ease),
-            box-shadow 0.7s var(--ease);
+            color 0.5s var(--ease),
+            border-color 0.5s var(--ease),
+            background 0.5s var(--ease),
+            transform 0.5s var(--ease),
+            box-shadow 0.5s var(--ease);
           display: flex;
           flex-direction: column;
           justify-content: center;
+        }
+        .method-card.is-active {
+          transition-delay: 0.25s;
         }
         .method-card::before {
           content: "";
@@ -159,7 +182,7 @@ export function Method() {
           bottom: 18%;
           width: 4px;
           border-radius: 0 5px 5px 0;
-          background: var(--brand);
+          background: var(--color-text-point);
           transform: scaleY(0);
           transition: transform 0.55s var(--ease);
         }
@@ -168,14 +191,14 @@ export function Method() {
         }
         .method-card.is-active {
           color: #fff;
-          border-color: rgba(11, 87, 240, 0.78);
+          border-color: rgba(0,80,240, 0.78);
           background: linear-gradient(
             135deg,
-            rgba(11, 87, 240, 0.25),
+            rgba(0,80,240, 0.25),
             rgba(14, 20, 36, 0.86) 55%,
             #101522
           );
-          box-shadow: 0 24px 80px rgba(11, 87, 240, 0.16);
+          box-shadow: 0 24px 80px rgba(0,80,240, 0.16);
           transform: translateX(-8px);
         }
         .method-card .pill {
@@ -196,60 +219,35 @@ export function Method() {
           position: absolute;
           left: 50%;
           top: 34px;
-          width: 390px;
-          max-width: 76%;
+          width: 450px;
+          max-width: 92%;
           aspect-ratio: 1;
           transform: translateX(-50%);
         }
-        .mission-card .orbit-ring {
-          position: absolute;
-          inset: 7%;
-          border: 1px solid rgba(11, 87, 240, 0.8);
-          border-radius: 50%;
-          animation: orbitTurn 12s linear infinite;
-        }
-        .mission-card .orbit-node {
-          position: absolute;
-          width: 10px;
-          height: 10px;
-          right: 13%;
-          top: 13%;
-          border-radius: 50%;
-          background: var(--brand);
-          box-shadow: 0 0 20px var(--brand);
-          animation: nodePulse 2s ease-in-out infinite;
-        }
-        .mission-card .orbit-image {
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          width: 62%;
-          height: 62%;
-          object-fit: contain;
-          transform: translate(-50%, -50%);
-          filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
-        }
         .mission-card .method-en {
-          color: var(--brand);
-          font-size: 22px;
-          font-weight: 850;
+          color: var(--color-text-point);
+          font-size: var(--fs-h5);
+          line-height: var(--lh-h5);
+          font-weight: var(--fw-h5);
         }
-        @keyframes orbitTurn {
-          to { transform: rotate(360deg); }
-        }
-        @keyframes nodePulse {
-          50% { transform: scale(1.5); opacity: 0.6; }
-        }
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
           .method-card {
             padding: 34px 26px;
             min-height: 220px;
           }
           .mission-card {
-            min-height: 520px;
+            min-height: 0;
+            justify-content: flex-start;
+            gap: 24px;
           }
-          .method-card h3 {
-            font-size: 34px !important;
+          .mission-card .core-orbit {
+            position: relative;
+            top: auto;
+            left: auto;
+            transform: none;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 360px;
           }
         }
       `}</style>

@@ -22,7 +22,7 @@ export const hero = {
     en: "Kid A grows new possibilities into independent businesses",
   },
   services: [
-    { kr: "이미지·영상 솔루션", en: "Image & Video" },
+    { kr: "저조도 HDR 솔루션", en: "Low-light HDR Solution" },
     { kr: "디지털 보증", en: "Digital Warranty" },
     { kr: "브랜드 운영", en: "Brand Operation" },
     { kr: "시계 편집숍", en: "Watch Select Shop" },
@@ -30,12 +30,15 @@ export const hero = {
   explore: { kr: "서비스 둘러보기", en: "Explore Services" },
 };
 
+export type CarouselLogo = { src: string; alt: string; w: number; h: number };
+
 export const carouselCards: {
   href: string;
   category: Copy;
   title: string;
   image?: string;
   cta: Copy;
+  logos?: CarouselLogo[];
 }[] = [
   {
     href: "#noctview",
@@ -43,6 +46,7 @@ export const carouselCards: {
     title: "Noctview",
     image: "/carousel-1.png",
     cta: { kr: "서비스 둘러보기", en: "Explore" },
+    logos: [{ src: "/noctview-logo.svg", alt: "Noctview", w: 663, h: 133 }],
   },
   {
     href: "#brand-operation",
@@ -50,6 +54,10 @@ export const carouselCards: {
     title: "TSAR BOMBA · INGERSOLL",
     image: "/carousel-2.png",
     cta: { kr: "서비스 둘러보기", en: "Explore" },
+    logos: [
+      { src: "/tsarbomba-logo.svg", alt: "TSAR BOMBA", w: 93, h: 43 },
+      { src: "/ingersoll-logo.svg", alt: "INGERSOLL", w: 99, h: 33 },
+    ],
   },
   {
     href: "#timehaus",
@@ -57,6 +65,7 @@ export const carouselCards: {
     title: "TIMEHAUS",
     image: "/carousel-3.png",
     cta: { kr: "서비스 둘러보기", en: "Explore" },
+    logos: [{ src: "/timehaus-logo.svg", alt: "TIMEHAUS", w: 156, h: 21 }],
   },
   {
     href: "#lynq",
@@ -64,13 +73,14 @@ export const carouselCards: {
     title: "LYNQ.",
     image: "/carousel-4.png",
     cta: { kr: "서비스 둘러보기", en: "Explore" },
+    logos: [{ src: "/lynq-logo.svg", alt: "LYNQ", w: 122, h: 33 }],
   },
 ];
 
 export const method = {
   title: [
     { kr: "가능성을", en: "Discover", accent: true },
-    { kr: "발견하고", en: "possibility", accent: true },
+    { kr: "탐색하고", en: "possibility", accent: true },
     { kr: "경험으로", en: "into experience", accent: false },
     { kr: "완성합니다", en: "that lasts", accent: false },
   ] as (Copy & { accent: boolean })[],
@@ -81,33 +91,37 @@ export const method = {
       en: "We grow independent businesses",
     },
     body: {
-      kr: "시장과 고객 안에서 기회를 찾고 브랜드·서비스·플랫폼으로 구체화합니다",
-      en: "We find opportunities in markets and customer needs, then shape them into brands, services and platforms",
+      kr: "시장과 고객 안에서 기회를 찾고 <br/>브랜드·서비스·플랫폼으로 구체화합니다.",
+      en: "We find opportunities in markets and customer needs,<br/>then shape them into brands, services and platforms",
+      isHtml: true as const,
     },
   },
   cards: [
     {
-      title: { kr: "몰입", en: "IMMERSE" },
+      title: { kr: "탐색", en: "EXPLORE" },
       pill: { kr: "현장에 깊이 들어가다", en: "Go deep into the field" },
       body: {
-        kr: "시장과 고객의 맥락 속에서 제품과 기술의 본질을 이해합니다",
-        en: "We understand the essence of products and technology in the context of markets and customers",
+        kr: "시장과 고객의 맥락 속에서 제품과  <br/>기술의 본질을 이해합니다.",
+        en: "We understand the essence of products and<br/>technology in the context of markets and customers",
+        isHtml: true as const,
       },
     },
     {
       title: { kr: "정의", en: "REFRAME" },
       pill: { kr: "가능성을 새롭게 정의하다", en: "Reframe possibility" },
       body: {
-        kr: "익숙한 시장을 새로운 관점으로 바라보며 아직 발견되지 않은 기회를 찾아냅니다",
-        en: "We look at familiar markets from new perspectives to find undiscovered opportunities",
+        kr: "익숙한 시장을 새로운 관점으로 바라보며 <br/> 아직 발견되지 않은 기회를 찾아냅니다.",
+        en: "We look at familiar markets from new perspectives<br/>to find undiscovered opportunities",
+        isHtml: true as const,
       },
     },
     {
-      title: { kr: "실행", en: "REALIZE" },
+      title: { kr: "확장", en: "EXPAND" },
       pill: { kr: "서비스로 구현하다", en: "Realize as a service" },
       body: {
-        kr: "발견한 기회를 제품·서비스·플랫폼으로 구체화해 지속 가능한 사업으로 완성합니다",
-        en: "We turn opportunities into products, services and platforms that become sustainable businesses",
+        kr: "익숙한 시장을 새로운 관점으로 바라보며  <br/>아직 발견되지 않은 기회를 찾아냅니다.",
+        en: "We look at familiar markets from new perspectives<br/>to find undiscovered opportunities",
+        isHtml: true as const,
       },
     },
   ],

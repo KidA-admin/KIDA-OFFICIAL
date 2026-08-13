@@ -42,7 +42,7 @@ export function Header() {
   }, [menuOpen]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[1000] h-[var(--header-h)] border-b border-[var(--line)] bg-white/90 backdrop-blur-lg">
+    <header className="fixed inset-x-0 top-0 z-[1000] h-[var(--header-h)] border-b color-border-default bg-white/90 backdrop-blur-lg">
       <div className="flex h-full items-center justify-between px-[var(--edge)]">
         <a href="#top" aria-label="Kid A 첫 화면" className="flex items-center">
           <Image
@@ -57,15 +57,15 @@ export function Header() {
         <div className="flex items-center gap-[34px] max-md:gap-3">
           <div
             aria-label="언어 선택"
-            className="grid grid-cols-2 items-center w-[78px] max-md:w-[72px] p-[3px] rounded-full border border-[#d9d9d7] bg-[#efefed] transition hover:border-[var(--brand)] focus-within:border-[var(--brand)]"
+            className="grid grid-cols-2 items-center w-[78px] max-md:w-[72px] p-[3px] rounded-full border color-border-default color-bg-action-on-primary transition hover:color-border-point focus-within:color-border-point"
           >
             <button
               type="button"
               onClick={() => setLang("kr")}
-              className={`h-7 rounded-full border-0 bg-transparent text-sm font-extrabold transition ${
+              className={`h-7 rounded-full border-0 bg-transparent font-b1-b-14 transition ${
                 lang === "kr"
-                  ? "bg-white text-[#111] shadow-[0_2px_7px_rgba(0,0,0,0.13)]"
-                  : "text-[#888]"
+                  ? "bg-white color-strong shadow-[0_2px_7px_rgba(0,0,0,0.13)]"
+                  : "color-muted"
               }`}
             >
               KR
@@ -73,10 +73,10 @@ export function Header() {
             <button
               type="button"
               onClick={() => setLang("en")}
-              className={`h-7 rounded-full border-0 text-sm font-extrabold transition ${
+              className={`h-7 rounded-full border-0 font-b1-b-14 transition ${
                 lang === "en"
-                  ? "bg-[var(--brand)] text-white shadow-[0_5px_14px_rgba(11,87,240,0.3)]"
-                  : "bg-transparent text-[#888]"
+                  ? "color-bg-point color-on-primary shadow-[0_5px_14px_rgba(0,80,240,0.3)]"
+                  : "bg-transparent color-muted"
               }`}
             >
               EN
@@ -95,7 +95,7 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className={`nav-link relative py-6 text-base font-[750] ${
+                  className={`nav-link relative py-6 font-b1-b-14 ${
                     isActive ? "is-active" : ""
                   }`}
                 >
@@ -108,7 +108,7 @@ export function Header() {
             type="button"
             aria-label="메뉴 열기"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="menu-button press hidden max-md:grid h-[42px] w-[42px] place-items-center rounded-full border border-[var(--line)] bg-white"
+            className="menu-button press hidden max-md:grid h-[42px] w-[42px] place-items-center rounded-full border color-border-default bg-white"
           >
             {menuOpen ? "×" : "☰"}
           </button>
@@ -122,7 +122,7 @@ export function Header() {
           right: 100%;
           bottom: 13px;
           height: 2px;
-          background: var(--brand);
+          background: var(--color-text-point);
           transition: right 0.35s var(--ease);
         }
         .nav-link:hover::after,

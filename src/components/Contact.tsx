@@ -30,17 +30,13 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="grid min-h-[860px] scroll-mt-[var(--header-h)] max-md:grid-cols-1"
-      style={{ gridTemplateColumns: "0.82fr 1.18fr" }}
+      className="grid min-h-[860px] scroll-mt-[var(--header-h)] grid-cols-[0.82fr_1.18fr] max-md:grid-cols-1"
     >
       <div
         className="flex flex-col p-[110px_var(--edge)_80px] max-md:min-h-[620px] max-md:p-[80px_24px]"
         style={{ background: "linear-gradient(145deg,#fff,#eef3ff)" }}
       >
-        <h2
-          className="m-0 leading-tight"
-          style={{ fontSize: "clamp(56px,6vw,82px)" }}
-        >
+        <h2 className="m-0 font-h1-b-72 max-md:font-h3-b-48">
           <span>
             <T copy={contact.title.line1} />
           </span>
@@ -54,7 +50,7 @@ export function Contact() {
         </p>
         <div className="grid gap-6 mt-auto max-md:mt-10">
           <div>
-            <b className="block text-[var(--brand)]">
+            <b className="block color-point">
               <T copy={contact.emailLabel} />
             </b>
             <a href="mailto:creative@kid-a.co.kr" className="underline">
@@ -62,7 +58,7 @@ export function Contact() {
             </a>
           </div>
           <div>
-            <b className="block text-[var(--brand)]">
+            <b className="block color-point">
               <T copy={contact.addressLabel} />
             </b>
             <span>
@@ -73,7 +69,7 @@ export function Contact() {
       </div>
 
       <div className="flex flex-col justify-center p-[80px_var(--edge)] max-md:p-[80px_24px]">
-        <h3 className="m-0 text-[36px]">
+        <h3 className="m-0 font-h4-b-32">
           <T copy={contact.formTitle} />
         </h3>
         <p className="text-[#777]">
@@ -84,7 +80,7 @@ export function Contact() {
           className="contact-form grid grid-cols-2 gap-5 mt-[30px] max-md:grid-cols-1"
         >
           <div className="field full col-span-2 max-md:col-span-1">
-            <label htmlFor="name" className="font-extrabold">
+            <label htmlFor="name" className="font-b1-b-14">
               <T copy={contact.fields.name} />
             </label>
             <input
@@ -96,7 +92,7 @@ export function Contact() {
             />
           </div>
           <div className="field">
-            <label htmlFor="company" className="font-extrabold">
+            <label htmlFor="company" className="font-b1-b-14">
               <T copy={contact.fields.company} />
             </label>
             <input
@@ -108,7 +104,7 @@ export function Contact() {
             />
           </div>
           <div className="field">
-            <label htmlFor="email" className="font-extrabold">
+            <label htmlFor="email" className="font-b1-b-14">
               <T copy={contact.fields.email} />
             </label>
             <input
@@ -121,7 +117,7 @@ export function Contact() {
             />
           </div>
           <div className="field">
-            <label htmlFor="phone" className="font-extrabold">
+            <label htmlFor="phone" className="font-b1-b-14">
               <T copy={contact.fields.phone} />
             </label>
             <input
@@ -135,7 +131,7 @@ export function Contact() {
             />
           </div>
           <div className="field">
-            <label htmlFor="interest" className="font-extrabold">
+            <label htmlFor="interest" className="font-b1-b-14">
               <T copy={contact.fields.interest} />
             </label>
             <select id="interest" name="interest" required defaultValue="" className="field-input">
@@ -150,7 +146,7 @@ export function Contact() {
             </select>
           </div>
           <div className="field full col-span-2 max-md:col-span-1">
-            <label htmlFor="project" className="font-extrabold">
+            <label htmlFor="project" className="font-b1-b-14">
               <T copy={contact.fields.project} />
             </label>
             <textarea
@@ -162,19 +158,19 @@ export function Contact() {
             />
           </div>
           <label className="col-span-2 flex items-center gap-3 text-[#777] max-md:col-span-1">
-            <input type="checkbox" required className="w-5 h-5 accent-[var(--brand)]" />
+            <input type="checkbox" required className="w-5 h-5 accent-[var(--color-text-point)]" />
             <span>
               <T copy={contact.fields.consent} />
             </span>
           </label>
           <button
             type="submit"
-            className="press col-span-2 border-0 rounded-full bg-[var(--brand)] text-white py-[18px] font-[850] transition duration-300 hover:bg-[#0646ca] hover:shadow-[0_14px_34px_rgba(11,87,240,0.26)] max-md:col-span-1"
+            className="press col-span-2 border-0 rounded-full color-bg-point text-white py-[18px] font-b1-b-14 transition duration-300 hover:bg-[#003fc0] hover:shadow-[0_14px_34px_rgba(0,80,240,0.26)] max-md:col-span-1"
           >
             <T copy={contact.fields.submit} />
           </button>
           <p
-            className="col-span-2 min-h-[24px] m-0 text-[var(--brand)] font-bold max-md:col-span-1"
+            className="col-span-2 min-h-[24px] m-0 color-point font-b1-b-14 max-md:col-span-1"
             role="status"
             aria-live="polite"
           >
@@ -196,8 +192,8 @@ export function Contact() {
             transition: 0.3s;
           }
           .field-input:focus {
-            border-color: var(--brand);
-            box-shadow: 0 0 0 4px rgba(11, 87, 240, 0.09);
+            border-color: var(--color-text-point);
+            box-shadow: 0 0 0 4px rgba(0,80,240, 0.09);
           }
         `}</style>
       </div>

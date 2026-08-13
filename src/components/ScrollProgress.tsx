@@ -25,7 +25,7 @@ export function ScrollProgress() {
     >
       <span
         ref={barRef}
-        className="block h-full w-full origin-left bg-[var(--brand)]"
+        className="block h-full w-full origin-left color-bg-point"
         style={{ transform: "scaleX(0)" }}
       />
     </div>

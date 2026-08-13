@@ -85,7 +85,7 @@ export function Noctview() {
             top: 0;
             bottom: 0;
             width: 2px;
-            background: var(--brand);
+            background: var(--color-text-point);
             transform: translateX(-1px);
             pointer-events: none;
             z-index: 2;
@@ -98,7 +98,7 @@ export function Noctview() {
             width: 52px;
             height: 52px;
             border-radius: 50%;
-            background: var(--brand);
+            background: var(--color-text-point);
             color: #fff;
             transform: translate(-50%, -50%);
             pointer-events: none;
@@ -124,7 +124,7 @@ export function Noctview() {
             z-index: 2;
           }
           .after-label {
-            color: var(--brand);
+            color: var(--color-text-point);
             background: rgba(255, 255, 255, 0.9);
           }
           @media (max-width: 640px) {

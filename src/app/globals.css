@@ -1,31 +1,144 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #111111;
-  --color-paper: #ffffff;
-  --color-soft: #f5f5f3;
-  --color-soft-warm: #f4f7ff;
-  --color-muted: #777775;
-  --color-line: #d7d7d4;
-  --color-brand: #0b57f0;
-  --color-brand-2: #3777ff;
-
   --font-sans:
     Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
+  --font-mono: Consolas, "SF Mono", ui-monospace, monospace;
+
+  --spacing-s1: 4px;
+  --spacing-s2: 8px;
+  --spacing-s3: 12px;
+  --spacing-s4: 16px;
+  --spacing-s5: 24px;
+  --spacing-s6: 32px;
+  --spacing-s7: 48px;
+  --spacing-s8: 64px;
+  --spacing-s9: 96px;
+  --spacing-s10: 128px;
+
+  --radius-primary: 2px;
 }
 
 :root {
-  --ink: #111111;
-  --paper: #ffffff;
-  --soft: #f5f5f3;
-  --soft-warm: #f4f7ff;
-  --muted: #777775;
-  --line: #d7d7d4;
-  --brand: #0b57f0;
-  --brand-2: #3777ff;
+  /* Color · Text */
+  --color-text-point: #0050f0;
+  --color-text-strong: #111111;
+  --color-text-secondary: #707070;
+  --color-text-muted: #828282;
+
+  /* Color · Surface */
+  --surface-bg: #ffffff;
+
+  /* Color · Action */
+  --action-primary: #444444;
+  --action-on-primary: #f1f1ef;
+
+  /* Color · Border */
+  --border-default: #d9d9d9;
+  --border-strong: #cfcbc3;
+
+  /* Color · Gradient (source of truth: Figma) */
+  --gradient-bk: linear-gradient(
+    to right,
+    rgba(17, 17, 17, 1) 0%,
+    rgba(17, 17, 17, 0) 100%
+  );
+  --gradient-bk2: linear-gradient(
+    to right,
+    rgba(17, 17, 17, 0) 0%,
+    rgba(17, 17, 17, 1) 100%
+  );
+  --gradient-w: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  --gradient-point: linear-gradient(
+    to right,
+    rgba(0, 80, 240, 0.2) 0%,
+    rgba(0, 80, 240, 0) 100%
+  );
+  --gradient-r-point: radial-gradient(
+    circle at center,
+    rgba(0, 80, 240, 0.3) 0%,
+    rgba(0, 80, 240, 0) 100%
+  );
+  --gradient-r2-point: radial-gradient(
+    circle at center,
+    rgba(0, 80, 240, 0.1) 0%,
+    rgba(0, 80, 240, 0) 100%
+  );
+
+  /* Spacing · Base unit 4px */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+  --s10: 128px;
+
+  /* Layout · Fluid edge, fixed content max */
+  --content-max: 1360px;
+  --edge: clamp(20px, 5vw, 80px);
+  --section-y: clamp(96px, 10vw, 128px);
+  --grid-cols: 12;
+  --gutter: 8px;
+  --hairline: 1px;
+  --radius: 2px;
+
+  /*
+   * Typography · Figma-native names (group + index + weight + size)
+   * Values encoded as `<size> / <line-height-%>` from Figma.
+   * Weight letters: b=700, sb=600, m=500, r=400.
+   * Each token exposes composite --font-* (font shorthand) plus split
+   * --fs-* / --lh-* / --fw-* helpers.
+   */
+
+  /* Heading */
+  --fs-h1: 72px;      --lh-h1: 0.9;   --fw-h1: 700;
+  --fs-h2: 64px;      --lh-h2: 1.2;   --fw-h2: 700;
+  --fs-h3: 48px;      --lh-h3: 1.2;   --fw-h3: 700;
+  --fs-h4: 32px;      --lh-h4: 1.3;   --fw-h4: 700;
+  --fs-h5: 24px;      --lh-h5: 1.3;   --fw-h5: 600;
+  --fs-h6: 16px;      --lh-h6: 1.2;   --fw-h6: 700;
+  --fs-h7: 16px;      --lh-h7: 1.3;   --fw-h7: 500;
+
+  --font-h1-b-72: var(--fw-h1) var(--fs-h1)/var(--lh-h1) var(--font-sans);
+  --font-h2-b-64: var(--fw-h2) var(--fs-h2)/var(--lh-h2) var(--font-sans);
+  --font-h3-b-48: var(--fw-h3) var(--fs-h3)/var(--lh-h3) var(--font-sans);
+  --font-h4-b-32: var(--fw-h4) var(--fs-h4)/var(--lh-h4) var(--font-sans);
+  --font-h5-sb-24: var(--fw-h5) var(--fs-h5)/var(--lh-h5) var(--font-sans);
+  --font-h6-b-16: var(--fw-h6) var(--fs-h6)/var(--lh-h6) var(--font-sans);
+  --font-h7-m-16: var(--fw-h7) var(--fs-h7)/var(--lh-h7) var(--font-sans);
+
+  /* Body */
+  --fs-b1: 14px;      --lh-b1: 1.2;   --fw-b1: 700;
+  --fs-b2: 14px;      --lh-b2: 1.2;   --fw-b2: 500;
+  --fs-b3: 14px;      --lh-b3: 1.2;   --fw-b3: 400;
+  --fs-b4: 13px;      --lh-b4: 1.44;  --fw-b4: 400;
+
+  --font-b1-b-14: var(--fw-b1) var(--fs-b1)/var(--lh-b1) var(--font-sans);
+  --font-b2-m-14: var(--fw-b2) var(--fs-b2)/var(--lh-b2) var(--font-sans);
+  --font-b3-r-14: var(--fw-b3) var(--fs-b3)/var(--lh-b3) var(--font-sans);
+  --font-b4-r-13: var(--fw-b4) var(--fs-b4)/var(--lh-b4) var(--font-sans);
+
+  /* Small */
+  --fs-s1: 12px;      --lh-s1: 1.2;   --fw-s1: 700;
+  --fs-s2: 12px;      --lh-s2: 1.2;   --fw-s2: 500;
+  --fs-s3: 12px;      --lh-s3: 1.2;   --fw-s3: 400;
+  --fs-s4: 10px;      --lh-s4: 1.2;   --fw-s4: 500;
+
+  --font-s1-b-12: var(--fw-s1) var(--fs-s1)/var(--lh-s1) var(--font-sans);
+  --font-s2-m-12: var(--fw-s2) var(--fs-s2)/var(--lh-s2) var(--font-sans);
+  --font-s3-r-12: var(--fw-s3) var(--fs-s3)/var(--lh-s3) var(--font-sans);
+  --font-s4-m-10: var(--fw-s4) var(--fs-s4)/var(--lh-s4) var(--font-sans);
+
+  /* Implementation helpers */
   --header-h: 76px;
-  --edge: clamp(24px, 5vw, 72px);
-  --wrap: 960px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -36,20 +149,22 @@
 
 html {
   scroll-behavior: smooth;
-  background: #fff;
+  background: var(--surface-bg);
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   min-width: 320px;
-  color: var(--ink);
-  background: #fff;
+  color: var(--color-text-strong);
+  background: var(--surface-bg);
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: var(--fs-b3);
+  line-height: var(--lh-b3);
+  font-weight: var(--fw-b3);
   word-break: keep-all;
   overflow-wrap: break-word;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1,
@@ -78,47 +193,98 @@ img {
   max-width: 100%;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
 button {
   cursor: pointer;
 }
 
 :focus-visible {
-  outline: 3px solid rgba(11, 87, 240, 0.34);
+  outline: 2px solid var(--color-text-point);
   outline-offset: 4px;
 }
 
+/*
+ * Color utilities · Figma-native names as Tailwind v4 utilities.
+ * `--color-*` deliberately NOT registered in @theme to avoid double-prefixed
+ * auto-generated utilities (e.g. `text-text-point`). Use these instead.
+ */
+
+/* Text color */
+@utility color-point { color: var(--color-text-point); }
+@utility color-strong { color: var(--color-text-strong); }
+@utility color-secondary { color: var(--color-text-secondary); }
+@utility color-muted { color: var(--color-text-muted); }
+@utility color-on-primary { color: var(--action-on-primary); }
+
+/* Surface / background */
+@utility color-bg-surface { background-color: var(--surface-bg); }
+@utility color-bg-action-primary { background-color: var(--action-primary); }
+@utility color-bg-action-on-primary { background-color: var(--action-on-primary); }
+@utility color-bg-point { background-color: var(--color-text-point); }
+
+/* Border color */
+@utility color-border-default { border-color: var(--border-default); }
+@utility color-border-strong { border-color: var(--border-strong); }
+@utility color-border-point { border-color: var(--color-text-point); }
+
+/* Gradient (background image) */
+@utility color-bg-gradient-bk { background-image: var(--gradient-bk); }
+@utility color-bg-gradient-bk2 { background-image: var(--gradient-bk2); }
+@utility color-bg-gradient-w { background-image: var(--gradient-w); }
+@utility color-bg-gradient-point { background-image: var(--gradient-point); }
+@utility color-bg-gradient-r-point { background-image: var(--gradient-r-point); }
+@utility color-bg-gradient-r2-point { background-image: var(--gradient-r2-point); }
+
+/*
+ * Typography utilities · Figma-native names.
+ * Individual font-size / line-height / font-weight declarations —
+ * shorthand `font:` with CSS vars is silently dropped by some browsers
+ * when the parser can't validate the composed value at parse time.
+ */
+@utility font-h1-b-72 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: var(--fw-h1); }
+@utility font-h2-b-64 { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: var(--fw-h2); }
+@utility font-h3-b-48 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: var(--fw-h3); }
+@utility font-h4-b-32 { font-size: var(--fs-h4); line-height: var(--lh-h4); font-weight: var(--fw-h4); }
+@utility font-h5-sb-24 { font-size: var(--fs-h5); line-height: var(--lh-h5); font-weight: var(--fw-h5); }
+@utility font-h6-b-16 { font-size: var(--fs-h6); line-height: var(--lh-h6); font-weight: var(--fw-h6); }
+@utility font-h7-m-16 { font-size: var(--fs-h7); line-height: var(--lh-h7); font-weight: var(--fw-h7); }
+
+@utility font-b1-b-14 { font-size: var(--fs-b1); line-height: var(--lh-b1); font-weight: var(--fw-b1); }
+@utility font-b2-m-14 { font-size: var(--fs-b2); line-height: var(--lh-b2); font-weight: var(--fw-b2); }
+@utility font-b3-r-14 { font-size: var(--fs-b3); line-height: var(--lh-b3); font-weight: var(--fw-b3); }
+@utility font-b4-r-13 { font-size: var(--fs-b4); line-height: var(--lh-b4); font-weight: var(--fw-b4); }
+
+@utility font-s1-b-12 { font-size: var(--fs-s1); line-height: var(--lh-s1); font-weight: var(--fw-s1); }
+@utility font-s2-m-12 { font-size: var(--fs-s2); line-height: var(--lh-s2); font-weight: var(--fw-s2); }
+@utility font-s3-r-12 { font-size: var(--fs-s3); line-height: var(--lh-s3); font-weight: var(--fw-s3); }
+@utility font-s4-m-10 { font-size: var(--fs-s4); line-height: var(--lh-s4); font-weight: var(--fw-s4); }
+
 .wrap {
-  width: min(var(--wrap), calc(100% - var(--edge) * 2));
+  width: min(var(--content-max), calc(100% - var(--edge) * 2));
   margin-inline: auto;
 }
 
 .accent {
-  color: var(--brand);
+  color: var(--color-text-point);
+}
+
+.hairline {
+  border-top: var(--hairline) solid var(--border-default);
 }
 
 .section-kicker {
   display: flex;
   gap: 14px;
   align-items: center;
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--brand);
+  font-size: var(--fs-s1);
+  line-height: var(--lh-s1);
+  font-weight: var(--fw-s1);
+  color: var(--color-text-point);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .section-kicker span {
-  color: #8a8a88;
+  color: var(--color-text-muted);
 }
 
 .reveal {

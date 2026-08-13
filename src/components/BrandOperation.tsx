@@ -55,11 +55,11 @@ export function BrandOperation() {
                 }}
               />
               <div className="absolute z-[2] left-[34px] right-[34px] bottom-10">
-                <span className="accent font-extrabold">{brand.name}</span>
+                <span className="color-point font-b1-b-14">{brand.name}</span>
                 <TH
                   copy={brand.panelTitle}
                   as="h3"
-                  className="my-2 text-[42px] leading-tight max-md:text-[34px]"
+                  className="my-2 font-h3-b-48 max-md:font-h4-b-32"
                 />
                 <p className="m-0 text-[#eee]">{t(brand.panelBody)}</p>
                 <div className="flex flex-wrap gap-3 mt-[22px] pt-5 border-t border-white/35 items-center">
@@ -75,7 +75,7 @@ export function BrandOperation() {
                     href={brand.siteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ml-auto inline-flex items-center gap-2 px-[15px] py-[7px] bg-white text-[var(--brand)] font-extrabold rounded-full transition hover:-translate-y-0.5"
+                    className="ml-auto inline-flex items-center gap-2 px-[15px] py-[7px] bg-white color-point font-b1-b-14 rounded-full transition hover:-translate-y-0.5"
                   >
                     사이트 방문 <span>↗</span>
                   </a>
@@ -86,7 +86,7 @@ export function BrandOperation() {
         </div>
 
         <div className="brand-side p-[48px_52px] flex flex-col justify-center max-md:p-[40px_24px]">
-          <h2 className="m-0 text-[54px] leading-tight max-md:text-[44px]">
+          <h2 className="m-0 font-h3-b-48">
             <T copy={brandOperation.title} />
           </h2>
           <p className="text-[#777] mt-[5px] mb-[25px]">
@@ -104,8 +104,8 @@ export function BrandOperation() {
                     isActive ? "is-active" : ""
                   }`}
                 >
-                  <strong className="block text-[28px]">{brand.name}</strong>
-                  <em className="block mt-1.5 text-[var(--brand)] not-italic font-extrabold">
+                  <strong className="block font-h4-b-32">{brand.name}</strong>
+                  <em className="block mt-1.5 color-point not-italic font-b1-b-14">
                     {t(brand.subtitle)}
                   </em>
                   <p className="mt-2 text-[#555]">{t(brand.shortBody)}</p>
@@ -115,7 +115,7 @@ export function BrandOperation() {
             })}
           </div>
           <div className="grid gap-[18px] mt-7" style={{ gridTemplateColumns: "auto 1fr" }}>
-            <strong className="text-base">
+            <strong className="font-h6-b-16">
               <T copy={brandOperation.principle} />
             </strong>
             <span className="text-[#777]">
@@ -149,12 +149,12 @@ export function BrandOperation() {
           top: 22%;
           bottom: 22%;
           width: 4px;
-          background: var(--brand);
+          background: var(--color-text-point);
           transform: scaleY(0);
           transition: 0.35s;
         }
         :global(.brand-button.is-active) {
-          border-color: rgba(11, 87, 240, 0.62);
+          border-color: rgba(0,80,240, 0.62);
           background: linear-gradient(105deg, #eaf1ff, #fff);
         }
         :global(.brand-button.is-active)::before {
