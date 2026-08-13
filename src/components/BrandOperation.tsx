@@ -1,20 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import { brandOperation } from "@/lib/i18n";
 import { ServiceSection } from "./ServiceCommon";
 import { Reveal } from "./Reveal";
 import { T, TH } from "./T";
 import { useLanguage } from "./LanguageProvider";
 
-const brandBg: Record<string, string> = {
-  tsar: "linear-gradient(135deg,#7f1d1d,#111827 70%)",
-  ingersoll: "linear-gradient(135deg,#292524,#78716c)",
-};
-
 export function BrandOperation() {
-  const [active, setActive] = useState<string>(brandOperation.brands[0].id);
   const { t } = useLanguage();
+  const featured = brandOperation.featured;
 
   return (
     <ServiceSection id="brand-operation" extraClassName="pb-[170px] max-md:pb-[120px]">
@@ -27,158 +23,224 @@ export function BrandOperation() {
             <T copy={brandOperation.kicker} />
           </span>
         </div>
+        <h2 className="my-[6px_34px] color-strong font-h1-b-72 max-md:font-h3-b-48">
+          <T copy={brandOperation.title} />
+        </h2>
+        <TH
+          copy={brandOperation.desc}
+          as="p"
+          className="mb-[38px] text-[#555] font-h5-sb-24 max-md:font-h6-b-16"
+        />
       </Reveal>
 
-      <Reveal
-        className="brand-stage grid mt-[54px] min-h-[810px] border border-[#bbb] rounded-[20px] overflow-hidden max-md:grid-cols-1 max-md:min-h-0"
-      >
-        <div className="brand-visual relative min-h-[810px] overflow-hidden bg-[#111] text-white max-md:min-h-[670px]">
-          {brandOperation.brands.map((brand) => (
-            <article
-              key={brand.id}
-              className={`brand-panel absolute inset-0 ${
-                active === brand.id
-                  ? "opacity-100 visible scale-100"
-                  : "opacity-0 invisible scale-[1.03]"
-              }`}
-              style={{
-                background: brandBg[brand.id],
-                transition: "0.75s var(--ease)",
-              }}
-            >
-              <div
-                aria-hidden="true"
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(180deg,rgba(0,0,0,0.04),rgba(0,0,0,0.18) 42%,rgba(0,0,0,0.92))",
-                }}
-              />
-              <div className="absolute z-[2] left-[34px] right-[34px] bottom-10">
-                <span className="color-point font-b1-b-14">{brand.name}</span>
-                <TH
-                  copy={brand.panelTitle}
-                  as="h3"
-                  className="my-2 font-h3-b-48 max-md:font-h4-b-32"
-                />
-                <p className="m-0 text-[#eee]">{t(brand.panelBody)}</p>
-                <div className="flex flex-wrap gap-3 mt-[22px] pt-5 border-t border-white/35 items-center">
-                  {brand.tags.map((tag, i) => (
-                    <span
-                      key={i}
-                      className="px-[15px] py-[7px] border border-white rounded-full"
-                    >
-                      {t(tag)}
-                    </span>
-                  ))}
-                  <a
-                    href={brand.siteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ml-auto inline-flex items-center gap-2 px-[15px] py-[7px] bg-white color-point font-b1-b-14 rounded-full transition hover:-translate-y-0.5"
-                  >
-                    사이트 방문 <span>↗</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))}
+      {/* 3 partner logos */}
+      <Reveal className="partners-row">
+        {brandOperation.partners.map((p) => (
+          <div key={p.name} className="partner-cell">
+            <Image
+              src={p.logo}
+              alt={p.name}
+              width={p.w}
+              height={p.h}
+              className="partner-logo"
+              unoptimized
+            />
+          </div>
+        ))}
+      </Reveal>
+
+      {/* Featured brand showcase */}
+      <Reveal className="featured-card">
+        <div
+          className="featured-media"
+          style={{
+            backgroundImage: `url(${featured.image})`,
+          }}
+        >
+          <div className="featured-brandmark">
+            <Image
+              src={featured.logo}
+              alt={featured.name}
+              width={146}
+              height={68}
+              className="brand-logo-img"
+              unoptimized
+            />
+          </div>
         </div>
 
-        <div className="brand-side p-[48px_52px] flex flex-col justify-center max-md:p-[40px_24px]">
-          <h2 className="m-0 font-h3-b-48">
-            <T copy={brandOperation.title} />
-          </h2>
-          <p className="text-[#777] mt-[5px] mb-[25px]">
-            <T copy={brandOperation.desc} />
-          </p>
-          <div className="grid gap-3">
-            {brandOperation.brands.map((brand) => {
-              const isActive = brand.id === active;
-              return (
-                <button
-                  key={brand.id}
-                  type="button"
-                  onClick={() => setActive(brand.id)}
-                  className={`brand-button relative text-left ${
-                    isActive ? "is-active" : ""
-                  }`}
-                >
-                  <strong className="block font-h4-b-32">{brand.name}</strong>
-                  <em className="block mt-1.5 color-point not-italic font-b1-b-14">
-                    {t(brand.subtitle)}
-                  </em>
-                  <p className="mt-2 text-[#555]">{t(brand.shortBody)}</p>
-                  <span className="arrow">{isActive ? "→" : "↗"}</span>
-                </button>
-              );
-            })}
-          </div>
-          <div className="grid gap-[18px] mt-7" style={{ gridTemplateColumns: "auto 1fr" }}>
-            <strong className="font-h6-b-16">
-              <T copy={brandOperation.principle} />
-            </strong>
-            <span className="text-[#777]">
-              <T copy={brandOperation.principleBody} />
-            </span>
+        <div className="featured-body">
+          <span className="featured-brand">{featured.name}</span>
+          <TH
+            copy={featured.title}
+            as="h3"
+            className="featured-title font-h3-b-48 max-md:font-h4-b-32"
+          />
+          <p className="featured-desc">{t(featured.body)}</p>
+          <div className="featured-bottom">
+            <div className="featured-tags">
+              {featured.tags.map((tag, i) => (
+                <span key={i} className="tag-pill">
+                  {t(tag)}
+                </span>
+              ))}
+            </div>
+            <a
+              href={featured.siteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="featured-link"
+            >
+              <span>{t(featured.linkLabel)}</span>
+              <ArrowUpRight strokeWidth={1.5} />
+            </a>
           </div>
         </div>
       </Reveal>
 
       <style jsx>{`
-        :global(.brand-stage) {
-          grid-template-columns: 1fr 1.08fr;
+        :global(.partners-row) {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: clamp(60px, 10vw, 130px);
+          padding: 40px 20px;
+          margin-top: 20px;
         }
-        @media (max-width: 768px) {
-          :global(.brand-stage) {
-            grid-template-columns: 1fr !important;
-          }
+        .partner-cell {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 78px;
         }
-        :global(.brand-button) {
+        .partner-cell :global(.partner-logo) {
+          height: auto;
+          max-height: 68px;
+          width: auto;
+          max-width: 100%;
+          object-fit: contain;
+          opacity: 0.92;
+          transition: 0.3s var(--ease);
+        }
+        .partner-cell:hover :global(.partner-logo) {
+          opacity: 1;
+        }
+
+        :global(.featured-card) {
           position: relative;
-          padding: 42px 50px;
-          border: 1px solid #ccc;
-          border-radius: 20px;
-          background: #fff;
-          transition: 0.45s var(--ease);
-        }
-        :global(.brand-button)::before {
-          content: "";
-          position: absolute;
-          left: 0;
-          top: 22%;
-          bottom: 22%;
-          width: 4px;
-          background: var(--color-text-point);
-          transform: scaleY(0);
-          transition: 0.35s;
-        }
-        :global(.brand-button.is-active) {
-          border-color: rgba(0,80,240, 0.62);
-          background: linear-gradient(105deg, #eaf1ff, #fff);
-        }
-        :global(.brand-button.is-active)::before {
-          transform: scaleY(1);
-        }
-        :global(.brand-button .arrow) {
-          position: absolute;
-          right: 28px;
-          top: 50%;
-          display: grid;
-          place-items: center;
-          width: 38px;
-          height: 38px;
-          border: 1px solid #ddd;
-          border-radius: 50%;
-          transform: translateY(-50%);
-        }
-        :global(.brand-button.is-active .arrow) {
-          background: #111;
+          margin-top: 60px;
+          border-radius: 24px;
+          overflow: hidden;
+          background: #1a1a1a;
           color: #fff;
         }
-        @media (max-width: 640px) {
-          :global(.brand-button) {
-            padding: 32px 56px 32px 28px;
+        .featured-media {
+          position: relative;
+          aspect-ratio: 962 / 700;
+          background-size: cover;
+          background-position: center;
+          background-color: #2a1214;
+        }
+        .featured-brandmark {
+          position: absolute;
+          top: 44px;
+          right: 44px;
+          z-index: 2;
+        }
+        .featured-brandmark :global(.brand-logo-img) {
+          height: 44px;
+          width: auto;
+        }
+        .featured-body {
+          padding: 42px 52px 52px;
+          background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0, #0a0a0a 45%);
+          margin-top: -140px;
+          position: relative;
+          z-index: 1;
+        }
+        .featured-brand {
+          display: inline-block;
+          font-size: 14px;
+          font-weight: 700;
+          color: var(--color-text-point);
+          letter-spacing: 0.06em;
+        }
+        .featured-title {
+          margin: 10px 0 20px;
+          color: #fff;
+        }
+        .featured-desc {
+          margin: 0 0 32px;
+          color: #cfcfcf;
+          font-size: var(--fs-b1);
+          line-height: 1.5;
+          max-width: 720px;
+        }
+        .featured-bottom {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 20px;
+          padding-top: 24px;
+          border-top: 1px solid rgba(255, 255, 255, 0.2);
+          flex-wrap: wrap;
+        }
+        .featured-tags {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        .tag-pill {
+          display: inline-flex;
+          align-items: center;
+          padding: 7px 15px;
+          border: 1px solid rgba(255, 255, 255, 0.6);
+          border-radius: 999px;
+          font-size: 13px;
+          color: #eee;
+        }
+        .featured-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          color: #eee;
+          font-size: 14px;
+          transition: 0.25s var(--ease);
+        }
+        .featured-link:hover {
+          color: #fff;
+          transform: translateX(2px);
+        }
+        .featured-link :global(svg) {
+          width: 18px;
+          height: 18px;
+        }
+
+        @media (max-width: 900px) {
+          :global(.partners-row) {
+            gap: clamp(24px, 6vw, 60px);
+            padding: 24px 12px;
+          }
+          .partner-cell :global(.partner-logo) {
+            max-height: 44px;
+          }
+          .featured-media {
+            aspect-ratio: 4 / 5;
+          }
+          .featured-brandmark {
+            top: 28px;
+            right: 28px;
+          }
+          .featured-brandmark :global(.brand-logo-img) {
+            height: 34px;
+          }
+          .featured-body {
+            padding: 32px 26px 40px;
+            margin-top: -80px;
+          }
+          .featured-bottom {
+            flex-direction: column;
+            align-items: flex-start;
           }
         }
       `}</style>

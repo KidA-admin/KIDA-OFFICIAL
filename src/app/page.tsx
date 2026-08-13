@@ -7,6 +7,7 @@ import { Hero } from "@/components/Hero";
 import { Lynq } from "@/components/Lynq";
 import { Method } from "@/components/Method";
 import { Noctview } from "@/components/Noctview";
+import { Possibility } from "@/components/Possibility";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ServiceIntro } from "@/components/ServiceIntro";
 import { Timehaus } from "@/components/Timehaus";
@@ -20,6 +21,7 @@ export default function Home() {
         <Hero />
         <Method />
         <ServiceIntro />
+        <Possibility />
         <Noctview />
         <Lynq />
         <Timehaus />

@@ -24,7 +24,7 @@ export function Hero() {
           id="heroTitle"
           className="m-0 whitespace-nowrap color-strong font-h1-b-72 max-md:whitespace-normal "
         >
-          What We <span className="color-point">Do</span>
+          From Potential <span className="color-point ml-30">To Presence</span>
         </h1>
         <div>
           <TH

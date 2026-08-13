@@ -133,6 +133,95 @@ export const serviceIntro = {
   accent: { kr: "다양한 가능성", en: "many possibilities" },
 };
 
+export const possibility = {
+  title: {
+    kr: "가능성을 <span class='accent'>탐색</span>하고, 가치를 <span class='accent'>정의</span>하며,<br/>미래를 <span class='accent'>확장</span>하다",
+    en: "<span class='accent'>Explore</span> possibility, <span class='accent'>Reframe</span> value,<br/><span class='accent'>Expand</span> the future",
+    isHtml: true as const,
+  },
+  desc: {
+    kr: "서로 다른 영역에서 시작해, 하나의 성장 구조로 연결됩니다.",
+    en: "Starting from different fields, connected as one growth structure.",
+  },
+  divisionLabel: "DIVISION",
+  phases: [
+    {
+      name: { kr: "탐색", en: "Explore" },
+      sub: { kr: "새로운 가능성의 시작", en: "Beginning of new possibility" },
+    },
+    {
+      name: { kr: "정의", en: "Reframe" },
+      sub: { kr: "경험으로 연결하여 재정의", en: "Redefining through experience" },
+    },
+    {
+      name: { kr: "확장", en: "Expand" },
+      sub: { kr: "발견한 기회를 구현", en: "Realizing discovered opportunity" },
+    },
+  ],
+  rows: [
+    {
+      brand: { kr: "녹트뷰", en: "Noctview" },
+      explore: {
+        kr: "어둠 속 가려진 시야와 정보",
+        en: "Vision and information hidden in darkness",
+      },
+      reframe: {
+        kr: "안 보이던 것이 선명해지는 시야",
+        en: "A clearer view of what was invisible",
+      },
+      expand: {
+        kr: "이미지 & 영상 솔루션",
+        en: "Image & video solution",
+      },
+    },
+    {
+      brand: { kr: "링크", en: "LYNQ" },
+      explore: {
+        kr: "흩어진 보증과 제품 이력",
+        en: "Scattered warranties and product history",
+      },
+      reframe: {
+        kr: "구매 이후에도 이어지는 신뢰",
+        en: "Trust that continues after purchase",
+      },
+      expand: {
+        kr: "디지털 보증서 · 리세일 · A/S 인프라",
+        en: "Digital warranty · Resale · Aftercare infrastructure",
+      },
+    },
+    {
+      brand: { kr: "타임하우스", en: "TIMEHAUS" },
+      explore: {
+        kr: "브랜드를 선택하는 새로운 기준",
+        en: "New standards for choosing brands",
+      },
+      reframe: {
+        kr: "폭 넓은 시계 브랜드를 만나는 방식",
+        en: "A way to encounter diverse watch brands",
+      },
+      expand: {
+        kr: "다양한 시계 브랜드 경험 플랫폼",
+        en: "Diverse watch brand experience platform",
+      },
+    },
+    {
+      brand: { kr: "브랜드 운영", en: "Brand Operation" },
+      explore: {
+        kr: "브랜드의 가능성 발견",
+        en: "Discovering the brand's possibility",
+      },
+      reframe: {
+        kr: "브랜드 운영의 새로운 기준을 정의",
+        en: "Defining new standards for brand operation",
+      },
+      expand: {
+        kr: "브랜드를 지속 가능한 성장으로 연결",
+        en: "Connecting the brand to sustainable growth",
+      },
+    },
+  ],
+};
+
 export const noctview = {
   category: { kr: "이미지·영상 솔루션", en: "Image & Video Solution" },
   title: { kr: "녹트뷰", en: "NOCTVIEW" },
@@ -265,6 +354,67 @@ export const lynq = {
       },
     },
   ],
+  connected: {
+    kicker: { kr: "하나로 연결된 기록", en: "Connected Record" },
+    title: {
+      kr: "제품과 함께 기록이 이어집니다",
+      en: "Records that follow the product",
+    },
+    desc: {
+      kr: "구매부터 사용, A/S, 소유권 이전까지 하나의 제품 이력으로 연결됩니다.",
+      en: "From purchase to use, service and transfer — one continuous product history.",
+    },
+    items: [
+      {
+        title: { kr: "제품 ID와 보증", en: "Product ID & Warranty" },
+        body: {
+          kr: "구매자에게만 머무는 문서가 아니라 제품 자체의 첫 기록이 됩니다.",
+          en: "Not just a document for the buyer, but the product's first record.",
+        },
+      },
+      {
+        title: { kr: "라이프 사이클 활성화", en: "Lifecycle Activation" },
+        body: {
+          kr: "점검과 수리 기록이 제품 ID에 축적되어 관리 상태를 증명합니다.",
+          en: "Inspection and repair records accumulate on the product ID, proving care.",
+        },
+      },
+      {
+        title: { kr: "다음 소유자에게 전달", en: "Handoff to Next Owner" },
+        body: {
+          kr: "보증과 공식 기록이 제품의 라이프사이클에 남아, 소유자가 바뀌어도 신뢰할 수 있습니다.",
+          en: "Warranty and official records remain in the product's lifecycle, trustworthy across owners.",
+        },
+      },
+    ],
+  },
+  difference: {
+    kicker: { kr: "차별점", en: "Difference" },
+    title: {
+      kr: "소유자가 바뀌어도 기록은 남습니다",
+      en: "Records remain even when owners change",
+    },
+    desc: {
+      kr: "기존 디지털 보증서는 소유자가 바뀌는 순간 이력이 끊깁니다.",
+      en: "Traditional digital warranties break the moment ownership changes.",
+    },
+    before: {
+      label: { kr: "기존 디지털 보증서", en: "Existing Digital Warranty" },
+      caption: {
+        kr: "소유자가 바뀌면 기록이 끊깁니다.",
+        en: "Records break when ownership changes.",
+      },
+    },
+    after: {
+      label: { kr: "LYNQ", en: "LYNQ" },
+      caption: {
+        kr: "소유자 B도 제품의 라이프 사이클을 확인합니다.",
+        en: "Owner B can also see the product lifecycle.",
+      },
+    },
+    ownerA: { kr: "소유자 A", en: "Owner A" },
+    ownerB: { kr: "소유자 B", en: "Owner B" },
+  },
 };
 
 export const timehaus = {
@@ -284,6 +434,7 @@ export const timehaus = {
   editorial: [
     {
       wide: true,
+      image: "/timehaus-1.png",
       title: {
         kr: "이달의 메종<br/>CITIZEN",
         en: "Maison of the Month<br/>CITIZEN",
@@ -296,6 +447,7 @@ export const timehaus = {
     },
     {
       wide: false,
+      image: "/timehaus-2.png",
       title: {
         kr: "가벼운 계절을 위한<br/>여름 시계",
         en: "Summer Watches<br/>for a Lighter Season",
@@ -308,6 +460,7 @@ export const timehaus = {
     },
     {
       wide: false,
+      image: "/timehaus-3.png",
       title: {
         kr: "주말을 위한<br/>스포츠 워치",
         en: "Sport Watches<br/>for the Weekend",
@@ -320,6 +473,7 @@ export const timehaus = {
     },
     {
       wide: true,
+      image: "/timehaus-4.png",
       title: {
         kr: "일상을 정돈하는<br/>드레스 워치",
         en: "Dress Watches<br/>for Everyday Focus",
@@ -358,75 +512,56 @@ export const timehaus = {
 
 export const brandOperation = {
   kicker: {
-    kr: "브랜드 운영 TSAR BOMBA · INGERSOLL",
-    en: "Brand Operation TSAR BOMBA · INGERSOLL",
+    kr: "TSAR BOMBA · INGERSOLL",
+    en: "TSAR BOMBA · INGERSOLL",
   },
   title: { kr: "브랜드 운영", en: "Brand Operation" },
   desc: {
-    kr: "브랜드의 정체성을 지키며 국내 유통·콘텐츠·고객 경험을 함께 운영합니다",
-    en: "We operate distribution, content and customer experience while protecting each brand's identity",
+    kr: "브랜드의 정체성을 지키며 국내 유통·콘텐츠·고객 경험을 함께 운영합니다.<br/>고유한 자리를 지키는 유통이 오래가는 성장을 만듭니다.",
+    en: "We operate distribution, content and customer experience while protecting each brand's identity.<br/>Distribution that protects a brand's distinct position creates lasting growth.",
+    isHtml: true as const,
   },
-  principle: { kr: "운영 원칙", en: "Principle" },
-  principleBody: {
-    kr: "브랜드의 고유한 자리를 지키는 유통이 오래가는 성장을 만든다고 믿습니다",
-    en: "We believe distribution that protects a brand's distinct position creates lasting growth",
-  },
-  brands: [
+  partners: [
     {
-      id: "tsar",
       name: "TSAR BOMBA",
-      siteUrl: "https://tsarbomba.co.kr/",
-      siteLogo: "/tsarbomba-logo.svg",
-      subtitle: {
-        kr: "온라인 독점 운영",
-        en: "Exclusive Online Operation",
-      },
-      shortBody: {
-        kr: "가격 정책부터 채널 운영, 브랜드 콘텐츠와 고객 커뮤니케이션까지 직접 전개합니다",
-        en: "We directly manage pricing, channels, brand content and customer communication",
-      },
-      panelTitle: {
-        kr: "강한 조형 위에,<br/>나만의 조합을 완성합니다",
-        en: "Build your own combination<br/>on a bold form",
-        isHtml: true as const,
-      },
-      panelBody: {
-        kr: "헤드·베젤·크라운·스트랩을 조합하는 교체형 구조와 과감한 소재 대비로 자신만의 스타일을 설계합니다",
-        en: "Design your own style with an interchangeable structure and bold material contrasts",
-      },
-      tags: [
-        { kr: "교체형 시스템", en: "Interchangeable" },
-        { kr: "카본 · 세라믹", en: "Carbon · Ceramic" },
-      ] as Copy[],
+      logo: "/tsarbomba-logo-black.svg",
+      w: 168,
+      h: 78,
     },
     {
-      id: "ingersoll",
-      name: "INGERSOLL",
-      siteUrl: "https://ingersoll.co.kr/",
-      siteLogo: "/ingersoll-logo.svg",
-      subtitle: {
-        kr: "온라인 독점 운영",
-        en: "Exclusive Online Operation",
-      },
-      shortBody: {
-        kr: "브랜드가 쌓아온 시간과 이야기를 국내 소비자의 언어와 경험으로 다시 연결합니다",
-        en: "We reconnect the brand's heritage with Korean consumers through local language and experience",
-      },
-      panelTitle: {
-        kr: "기계식 무브먼트의<br/>시간을 드러냅니다",
-        en: "Reveal time through<br/>mechanical movement",
-        isHtml: true as const,
-      },
-      panelBody: {
-        kr: "빈티지와 현대적인 스타일의 균형 위에 정교하게 설계된 오토매틱 무브먼트의 움직임을 보여줍니다",
-        en: "A precisely engineered automatic movement balances vintage heritage and contemporary style",
-      },
-      tags: [
-        { kr: "스켈레톤", en: "Skeleton" },
-        { kr: "오토매틱", en: "Automatic" },
-      ] as Copy[],
+      name: "Ingersoll",
+      logo: "/ingersoll-logo-black.svg",
+      w: 203,
+      h: 67,
+    },
+    {
+      name: "Saniderm",
+      logo: "/saniderm-logo-black.svg",
+      w: 203,
+      h: 45,
     },
   ],
+  featured: {
+    id: "tsar",
+    name: "TSAR BOMBA",
+    logo: "/tsarbomba-logo.svg",
+    image: "/brand-operation-section.png",
+    title: {
+      kr: "강한 조형 위에,<br/>나만의 조합을 완성합니다",
+      en: "Build your own combination<br/>on a bold form",
+      isHtml: true as const,
+    },
+    body: {
+      kr: "헤드·베젤·크라운·스트랩을 조합하는 교체형 구조와 과감한 소재 대비로 자신만의 스타일을 설계합니다.",
+      en: "Design your own style with an interchangeable structure and bold material contrasts.",
+    },
+    tags: [
+      { kr: "교체형 시스템", en: "Interchangeable" },
+      { kr: "카본 · 세라믹", en: "Carbon · Ceramic" },
+    ] as Copy[],
+    linkLabel: { kr: "차르봄바 스토어 보러가기", en: "Visit TSAR BOMBA store" },
+    siteUrl: "https://tsarbomba.co.kr/",
+  },
 };
 
 export const contact = {
@@ -496,7 +631,7 @@ export const footer = {
     { name: "Noctview", href: "https://www.noctview.com/" },
     { name: "LYNQ.", href: "https://lynq.co.kr/" },
     { name: "TSAR BOMBA", href: "https://tsarbomba.co.kr/" },
-    { name: "INGERSOLL 1892", href: "https://ingersoll1892.com/" },
+    { name: "INGERSOLL", href: "https://ingersoll.co.kr/" },
     { name: "TIMEHAUS", href: "https://timehaus.co.kr/" },
   ],
   toTop: { kr: "맨 위로 ↑", en: "Back to top ↑" },

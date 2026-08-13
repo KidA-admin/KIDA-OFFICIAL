@@ -6,13 +6,6 @@ import { Reveal } from "./Reveal";
 import { TH } from "./T";
 import { useLanguage } from "./LanguageProvider";
 
-const bgGradients = [
-  "linear-gradient(135deg,#0f172a,#475569)",
-  "linear-gradient(135deg,#78716c,#e7e5e4)",
-  "linear-gradient(135deg,#1e293b,#0050f0)",
-  "linear-gradient(135deg,#1c1917,#525252)",
-];
-
 export function Timehaus() {
   const { t } = useLanguage();
   return (
@@ -40,7 +33,10 @@ export function Timehaus() {
               rel="noopener noreferrer"
               className="block h-full w-full"
               style={{
-                background: bgGradients[i % bgGradients.length],
+                backgroundImage: `url(${card.image})`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+                backgroundColor: "#111",
               }}
             >
               <div className="editorial-copy">
@@ -51,9 +47,6 @@ export function Timehaus() {
           </Reveal>
         ))}
       </div>
-
-      <ValueCards items={timehaus.values} />
-
       <style jsx>{`
         :global(.editorial-card) {
           position: relative;
