@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import type { Lang } from "@/lib/i18n";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -23,13 +25,17 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const cookieStore = await cookies();
+  const preferred = cookieStore.get("preferred-lang")?.value;
+  const initialLang: Lang = preferred === "en" ? "en" : "kr";
+
   return (
-    <html lang="ko">
+    <html lang={initialLang === "en" ? "en" : "ko"}>
       <head>
         <link
           rel="stylesheet"
@@ -37,7 +43,7 @@ export default function RootLayout({
         />
       </head>
       <body suppressHydrationWarning>
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider initialLang={initialLang}>{children}</LanguageProvider>
       </body>
     </html>
   );

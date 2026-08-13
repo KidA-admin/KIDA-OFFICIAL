@@ -33,10 +33,10 @@ export function BrandOperation() {
         />
       </Reveal>
 
-      {/* 3 partner logos */}
+      {/* 3 partner logos — clickable when href is set */}
       <Reveal className="partners-row">
-        {brandOperation.partners.map((p) => (
-          <div key={p.name} className="partner-cell">
+        {brandOperation.partners.map((p) => {
+          const logo = (
             <Image
               src={p.logo}
               alt={p.name}
@@ -45,8 +45,24 @@ export function BrandOperation() {
               className="partner-logo"
               unoptimized
             />
-          </div>
-        ))}
+          );
+          return p.href ? (
+            <a
+              key={p.name}
+              href={p.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="partner-cell is-link"
+              aria-label={p.name}
+            >
+              {logo}
+            </a>
+          ) : (
+            <div key={p.name} className="partner-cell">
+              {logo}
+            </div>
+          );
+        })}
       </Reveal>
 
       {/* Featured brand showcase */}
@@ -113,6 +129,9 @@ export function BrandOperation() {
           justify-content: center;
           min-height: 78px;
         }
+        .partner-cell.is-link {
+          cursor: pointer;
+        }
         .partner-cell :global(.partner-logo) {
           height: auto;
           max-height: 68px;
@@ -120,10 +139,14 @@ export function BrandOperation() {
           max-width: 100%;
           object-fit: contain;
           opacity: 0.92;
-          transition: 0.3s var(--ease);
+          transition:
+            transform 0.35s var(--ease),
+            opacity 0.3s var(--ease);
+          transform-origin: center;
         }
         .partner-cell:hover :global(.partner-logo) {
           opacity: 1;
+          transform: scale(1.08);
         }
 
         :global(.featured-card) {

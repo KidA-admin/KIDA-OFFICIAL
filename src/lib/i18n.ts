@@ -92,7 +92,7 @@ export const method = {
     },
     body: {
       kr: "시장과 고객 안에서 기회를 찾고 <br/>브랜드·서비스·플랫폼으로 구체화합니다.",
-      en: "We find opportunities in markets and customer needs,<br/>then shape them into brands, services and platforms",
+      en: "We find opportunities in markets and customer needs,then shape them into brands, services and platforms",
       isHtml: true as const,
     },
   },
@@ -430,7 +430,7 @@ export const timehaus = {
   },
   siteUrl: "https://timehaus.co.kr/",
   siteLabel: "TIMEHAUS",
-  siteLogo: "/timehaus-logo.svg",
+  siteLogo: "/timehaus-logo-black.svg",
   editorial: [
     {
       wide: true,
@@ -525,18 +525,21 @@ export const brandOperation = {
     {
       name: "TSAR BOMBA",
       logo: "/tsarbomba-logo-black.svg",
+      href: "https://tsarbomba.co.kr/",
       w: 168,
       h: 78,
     },
     {
       name: "Ingersoll",
       logo: "/ingersoll-logo-black.svg",
+      href: "https://ingersoll.co.kr/",
       w: 203,
       h: 67,
     },
     {
       name: "Saniderm",
       logo: "/saniderm-logo-black.svg",
+      href: null as string | null,
       w: 203,
       h: 45,
     },
