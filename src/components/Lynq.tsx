@@ -17,7 +17,7 @@ export function Lynq() {
         desc={lynq.desc}
         accent={lynq.accent}
         siteUrl={lynq.siteUrl}
-        siteLabel={lynq.siteLabel}
+        siteLogo={lynq.siteLogo}
       />
 
       <div className="grid gap-[100px] items-center mt-[54px] grid-cols-[0.82fr_1.18fr] max-[900px]:grid-cols-1 max-[900px]:gap-10">
@@ -51,16 +51,33 @@ export function Lynq() {
         </Reveal>
       </div>
 
-      <ValueCards items={lynq.values} />
 
       <style jsx>{`
         :global(.lynq-step) {
           position: relative;
           padding: 10px 0 42px 30px;
-          border-left: 1px solid #d4d4d1;
         }
         :global(.lynq-step:last-child) {
           padding-bottom: 10px;
+        }
+        /* Vertical line via pseudo-element — first/last handled below */
+        :global(.lynq-step::after) {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 0;
+          bottom: 0;
+          width: 1px;
+          background: #d4d4d1;
+        }
+        /* First step: line starts at dot center (top 22px) instead of very top */
+        :global(.lynq-step:first-child::after) {
+          top: 22px;
+        }
+        /* Last step: line ends at dot center — no line beyond */
+        :global(.lynq-step:last-child::after) {
+          bottom: auto;
+          height: 22px;
         }
         :global(.lynq-step::before) {
           content: "";
@@ -72,18 +89,19 @@ export function Lynq() {
           border-radius: 50%;
           background: var(--color-text-point);
           transition: 0.35s var(--ease);
+          z-index: 1;
         }
         :global(.lynq-step:hover::before) {
           box-shadow: 0 0 0 10px rgba(0,80,240, 0.12);
         }
         .phone-orbit {
           position: absolute;
-          width: 520px;
-          max-width: 94%;
-          aspect-ratio: 1;
-          border: 1px solid rgba(0,80,240, 0.6);
+          width: 560px;
+          max-width: 96%;
+          aspect-ratio: 5 / 4;
+          border: 1px solid rgba(0, 80, 240, 0.6);
           border-radius: 50%;
-          animation: orbitTurn 20s linear infinite;
+          transform: rotate(40deg);
         }
         .phone-orbit::after {
           content: "";
@@ -94,7 +112,8 @@ export function Lynq() {
           height: 12px;
           border-radius: 50%;
           background: var(--color-text-point);
-          box-shadow: 0 0 20px rgba(0,80,240, 0.82);
+          box-shadow: 0 0 20px rgba(0, 80, 240, 0.82);
+          transform: translateY(-50%);
         }
         .phone-stack {
           position: relative;
@@ -146,10 +165,6 @@ export function Lynq() {
           object-fit: contain;
           transform: translate(-50%, -50%);
           border-radius: 12px;
-          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-        }
-        @keyframes orbitTurn {
-          to { transform: rotate(360deg); }
         }
         @media (max-width: 900px) {
           .phone-scene {

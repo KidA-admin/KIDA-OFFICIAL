@@ -1,16 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { createElement, useEffect, useRef, useState } from "react";
 
 export function Reveal({
   children,
   className = "",
-  as: Tag = "div",
+  as = "div",
   delay = 0,
 }: {
   children: React.ReactNode;
   className?: string;
-  as?: keyof React.JSX.IntrinsicElements;
+  as?: React.ElementType;
   delay?: number;
 }) {
   const ref = useRef<HTMLElement | null>(null);
@@ -39,14 +39,13 @@ export function Reveal({
     return () => observer.disconnect();
   }, []);
 
-  const Component = Tag as unknown as React.ElementType;
-  return (
-    <Component
-      ref={ref as React.Ref<HTMLElement>}
-      className={`reveal ${visible ? "is-visible" : ""} ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
-    >
-      {children}
-    </Component>
+  return createElement(
+    as,
+    {
+      ref,
+      className: `reveal ${visible ? "is-visible" : ""} ${className}`,
+      style: { transitionDelay: `${delay}ms` },
+    },
+    children,
   );
 }

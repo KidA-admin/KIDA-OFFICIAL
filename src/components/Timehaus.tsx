@@ -24,8 +24,8 @@ export function Timehaus() {
         desc={timehaus.desc}
         accent={timehaus.accent}
         siteUrl={timehaus.siteUrl}
-        siteLabel={timehaus.siteLabel}
-      />
+        siteLogo={timehaus.siteLogo}
+       />
 
       <div className="grid grid-cols-12 gap-7 mt-[60px] max-md:grid-cols-1">
         {timehaus.editorial.map((card, i) => (

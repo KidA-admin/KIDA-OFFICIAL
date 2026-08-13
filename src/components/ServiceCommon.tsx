@@ -12,7 +12,7 @@ export function ServiceHead({
   desc,
   accent,
   siteUrl,
-  siteLabel,
+  siteLogo,
 }: {
   kicker: Copy;
   category: Copy;
@@ -20,22 +20,22 @@ export function ServiceHead({
   desc: Copy;
   accent: Copy;
   siteUrl: string;
-  siteLabel: string;
+  siteLogo: string;
 }) {
   return (
     <header className="relative">
       <div className="section-kicker">
-        <b>
+        <b className="font-h6-b-16">
           <T copy={kicker} />
         </b>
-        <span>
+        <span className="font-h6-b-16">
           <T copy={category} />
         </span>
       </div>
-      <h2 className="my-[6px_34px] color-strong font-h1-b-72 max-md:font-h3-b-48">
+      <h2 className="my-[15px_70px] color-strong font-h1-b-72 max-md:font-h3-b-48">
         <T copy={title} />
       </h2>
-      <p className="mb-[38px] text-[#555] font-h5-sb-24 max-md:font-h6-b-16">
+      <p className="mb-[50px] text-[#555] font-h5-sb-24 max-md:font-h6-b-16">
         <span>
           <T copy={desc} />
         </span>
@@ -50,7 +50,7 @@ export function ServiceHead({
         target="_blank"
         rel="noopener noreferrer"
       >
-        <b>{siteLabel}</b>
+        <img src={siteLogo} className="h-10"/>
         <span className="go">↗</span>
       </a>
       <style jsx>{`

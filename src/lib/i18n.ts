@@ -145,10 +145,34 @@ export const noctview = {
     en: "Beyond darkness, into clarity",
   },
   siteUrl: "https://www.noctview.com/",
-  siteLabel: "Noctview",
+  siteLogo: "/noctview-logo-black.svg",
   compare: {
     before: { kr: "보정 전 · 저조도", en: "Before · Low light" },
     after: { kr: "보정 후 · NOCTVIEW", en: "After · NOCTVIEW" },
+  },
+  how: {
+    title: { kr: "어떻게 동작하나요?", en: "How does it work?" },
+    desc: {
+      kr: "빛과 디테일을 분리한 뒤, 다시 균형을 맞춥니다.",
+      en: "We separate light and detail, then rebalance them.",
+    },
+    steps: [
+      {
+        label: { kr: "원본", en: "Original" },
+        image: "/noctview-detail-1.png",
+        alt: "원본 저조도 이미지",
+      },
+      {
+        label: { kr: "디테일 맵", en: "Detail Map" },
+        image: "/noctview-detail-2.png",
+        alt: "추출된 디테일 맵",
+      },
+      {
+        label: { kr: "결과", en: "Result" },
+        image: "/noctview-detail-3.png",
+        alt: "최종 보정 결과",
+      },
+    ],
   },
   values: [
     {
@@ -187,7 +211,7 @@ export const lynq = {
     en: "Trust that continues after purchase",
   },
   siteUrl: "https://lynq.co.kr/",
-  siteLabel: "LYNQ.",
+  siteLogo: "/lynq-logo-color.svg",
   steps: [
     {
       title: { kr: "구매", en: "Purchase" },
@@ -256,6 +280,7 @@ export const timehaus = {
   },
   siteUrl: "https://timehaus.co.kr/",
   siteLabel: "TIMEHAUS",
+  siteLogo: "/timehaus-logo.svg",
   editorial: [
     {
       wide: true,
@@ -351,6 +376,7 @@ export const brandOperation = {
       id: "tsar",
       name: "TSAR BOMBA",
       siteUrl: "https://tsarbomba.co.kr/",
+      siteLogo: "/tsarbomba-logo.svg",
       subtitle: {
         kr: "온라인 독점 운영",
         en: "Exclusive Online Operation",
@@ -375,8 +401,9 @@ export const brandOperation = {
     },
     {
       id: "ingersoll",
-      name: "INGERSOLL 1892",
+      name: "INGERSOLL",
       siteUrl: "https://ingersoll.co.kr/",
+      siteLogo: "/ingersoll-logo.svg",
       subtitle: {
         kr: "온라인 독점 운영",
         en: "Exclusive Online Operation",
