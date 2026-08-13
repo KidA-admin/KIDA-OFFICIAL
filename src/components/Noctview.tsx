@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { noctview } from "@/lib/i18n";
-import { ServiceHead, ServiceSection, ValueCards } from "./ServiceCommon";
+import { ServiceHead, ServiceSection} from "./ServiceCommon";
 import { Reveal } from "./Reveal";
 import { T } from "./T";
 import { useLanguage } from "./LanguageProvider";

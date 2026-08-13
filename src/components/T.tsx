@@ -1,5 +1,6 @@
 "use client";
 
+import { createElement } from "react";
 import { useLanguage } from "./LanguageProvider";
 import type { Copy, HtmlCopy } from "@/lib/i18n";
 
@@ -10,18 +11,16 @@ export function T({ copy }: { copy: Copy }) {
 
 export function TH({
   copy,
-  as: Tag = "span",
+  as = "span",
   className,
 }: {
   copy: HtmlCopy;
-  as?: keyof React.JSX.IntrinsicElements;
+  as?: React.ElementType;
   className?: string;
 }) {
   const { t } = useLanguage();
-  return (
-    <Tag
-      className={className}
-      dangerouslySetInnerHTML={{ __html: t(copy) }}
-    />
-  );
+  return createElement(as, {
+    className,
+    dangerouslySetInnerHTML: { __html: t(copy) },
+  });
 }
