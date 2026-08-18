@@ -25,7 +25,6 @@ export const hero = {
     { kr: "저조도 HDR 솔루션", en: "Low-light HDR Solution" },
     { kr: "디지털 보증", en: "Digital Warranty" },
     { kr: "브랜드 운영", en: "Brand Operation" },
-    { kr: "시계 편집숍", en: "Watch Select Shop" },
   ] as Copy[],
   explore: { kr: "서비스 둘러보기", en: "Explore Services" },
 };
@@ -58,14 +57,6 @@ export const carouselCards: {
       { src: "/tsarbomba-logo.svg", alt: "TSAR BOMBA", w: 93, h: 43 },
       { src: "/ingersoll-logo.svg", alt: "INGERSOLL", w: 99, h: 33 },
     ],
-  },
-  {
-    href: "#timehaus",
-    category: { kr: "시계 편집숍", en: "Watch Select Shop" },
-    title: "TIMEHAUS",
-    image: "/carousel-3.png",
-    cta: { kr: "서비스 둘러보기", en: "Explore" },
-    logos: [{ src: "/timehaus-logo.svg", alt: "TIMEHAUS", w: 156, h: 21 }],
   },
   {
     href: "#lynq",
@@ -415,99 +406,6 @@ export const lynq = {
     ownerA: { kr: "소유자 A", en: "Owner A" },
     ownerB: { kr: "소유자 B", en: "Owner B" },
   },
-};
-
-export const timehaus = {
-  category: { kr: "온라인 시계 편집숍", en: "Online Watch Select Shop" },
-  title: { kr: "타임하우스", en: "TIMEHAUS" },
-  desc: {
-    kr: "시계와 고객의 취향을 연결하는 온라인 시계 편집숍",
-    en: "An online watch select shop connecting watches and personal taste",
-  },
-  accent: {
-    kr: "시계를 선택하는 새로운 기준",
-    en: "A new standard for choosing watches",
-  },
-  siteUrl: "https://timehaus.co.kr/",
-  siteLabel: "TIMEHAUS",
-  siteLogo: "/timehaus-logo-black.svg",
-  editorial: [
-    {
-      wide: true,
-      image: "/timehaus-1.png",
-      title: {
-        kr: "이달의 메종<br/>CITIZEN",
-        en: "Maison of the Month<br/>CITIZEN",
-        isHtml: true as const,
-      },
-      body: {
-        kr: "빛으로 움직이는 기술과 정교한 설계를 중심으로, 시티즌의 대표 컬렉션을 새롭게 큐레이션했습니다",
-        en: "A fresh curation of Citizen's signature collection, built around light-powered technology and precise design",
-      },
-    },
-    {
-      wide: false,
-      image: "/timehaus-2.png",
-      title: {
-        kr: "가벼운 계절을 위한<br/>여름 시계",
-        en: "Summer Watches<br/>for a Lighter Season",
-        isHtml: true as const,
-      },
-      body: {
-        kr: "여름의 옷차림과 일상에 자연스럽게 어울리는 워치를 한자리에서 만나보세요",
-        en: "Discover watches that naturally complement summer style and daily life",
-      },
-    },
-    {
-      wide: false,
-      image: "/timehaus-3.png",
-      title: {
-        kr: "주말을 위한<br/>스포츠 워치",
-        en: "Sport Watches<br/>for the Weekend",
-        isHtml: true as const,
-      },
-      body: {
-        kr: "가벼운 외출과 활동적인 주말에 자연스럽게 어울리는 스포츠 워치를 만나보세요",
-        en: "Meet sport watches made for active weekends and casual outings",
-      },
-    },
-    {
-      wide: true,
-      image: "/timehaus-4.png",
-      title: {
-        kr: "일상을 정돈하는<br/>드레스 워치",
-        en: "Dress Watches<br/>for Everyday Focus",
-        isHtml: true as const,
-      },
-      body: {
-        kr: "단정한 셔츠부터 가벼운 재킷까지, 매일의 오피스 룩을 완성하는 드레스 워치를 소개합니다",
-        en: "Discover dress watches that complete the everyday office look",
-      },
-    },
-  ],
-  values: [
-    {
-      title: { kr: "경험", en: "Experience" },
-      body: {
-        kr: "다양한 시계를 유통하며 제품과 고객이 만나는 지점을 경험했습니다",
-        en: "We experienced where watches and customers meet through distribution",
-      },
-    },
-    {
-      title: { kr: "발견", en: "Discovery" },
-      body: {
-        kr: "제품과 고객이 만날 수 있는 하나의 통로가 필요하다는 점을 발견했습니다",
-        en: "We found the need for one place where products and customers connect",
-      },
-    },
-    {
-      title: { kr: "확장", en: "Expansion" },
-      body: {
-        kr: "시계를 선별해 소개하고, 고객이 자신의 기준으로 제품을 발견하도록 돕습니다",
-        en: "We curate watches and help customers discover products by their own standards",
-      },
-    },
-  ],
 };
 
 export const brandOperation = {

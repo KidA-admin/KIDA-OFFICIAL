@@ -10,7 +10,6 @@ import { Noctview } from "@/components/Noctview";
 import { Possibility } from "@/components/Possibility";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ServiceIntro } from "@/components/ServiceIntro";
-import { Timehaus } from "@/components/Timehaus";
 
 export default function Home() {
   return (
@@ -24,7 +23,6 @@ export default function Home() {
         <Possibility />
         <Noctview />
         <Lynq />
-        <Timehaus />
         <BrandOperation />
         <Contact />
       </main>
