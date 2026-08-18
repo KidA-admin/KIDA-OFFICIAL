@@ -14,13 +14,13 @@ const SLOT_STYLE: Record<SlotName, React.CSSProperties> = {
     zIndex: 40,
   },
   top: {
-    transform: "translate3d(0, -52vh, 0) rotateX(-24deg)",
+    transform: "translate3d(0, -55vh, 0) rotateX(-24deg)",
     transformOrigin: "50% 100%",
     opacity: 1,
     zIndex: 30,
   },
   bottom: {
-    transform: "translate3d(0, 52vh, 0) rotateX(24deg)",
+    transform: "translate3d(0, 55vh, 0) rotateX(24deg)",
     transformOrigin: "50% 0%",
     opacity: 1,
     zIndex: 30,
@@ -83,6 +83,7 @@ export function ServiceCarousel() {
           {carouselCards.map((card, i) => {
             const slot = getSlot(i, current, carouselCards.length);
             const isFront = slot === "front";
+            const { theme } = card;
             return (
               <a
                 key={card.href}
@@ -96,7 +97,7 @@ export function ServiceCarousel() {
                     setCurrent(i);
                   }
                 }}
-                className="group absolute left-1/2 top-1/2 rounded-[24px] overflow-hidden text-white transition-all duration-[700ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] will-change-transform"
+                className="group absolute left-1/2 top-1/2 rounded-[28px] overflow-hidden transition-all duration-[700ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] will-change-transform border color-border-default"
                 style={{
                   width: "clamp(540px, 75vh, 840px)",
                   height: "clamp(360px, 50vh, 560px)",
@@ -104,42 +105,84 @@ export function ServiceCarousel() {
                   marginTop: "calc(clamp(360px, 50vh, 560px) / -2)",
                   transformStyle: "preserve-3d",
                   transformOrigin: "50% 50%",
-                  background: "#111",
+                  background: theme.cardBg,
+                  color: theme.text,
+                  boxShadow:
+                    "0 30px 60px -30px rgba(15,23,42,0.25), 0 8px 24px -12px rgba(15,23,42,0.15)",
                   ...SLOT_STYLE[slot],
                 }}
               >
-                {card.image && (
-                  <Image
-                    src={card.image}
-                    alt=""
-                    fill
-                    sizes="clamp(540px, 75vh, 840px)"
-                    className="object-cover transition-transform duration-[1000ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.04]"
-                    priority={i < 2}
-                  />
-                )}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[172px] bg-gradient-to-t from-[#111] to-transparent" />
-                <p className="absolute left-[38px] top-[26px] m-0 font-h4-b-32 z-[1] text-white">
-                  {t(card.category)}
-                </p>
-                <div className="absolute left-[38px] right-[38px] bottom-6 z-[1] flex items-end justify-between gap-4">
-                  {card.logos && (
-                    <div className="flex items-end gap-5">
-                      {card.logos.map((logo) => (
-                        <Image
-                          key={logo.src}
-                          src={logo.src}
-                          alt={logo.alt}
-                          width={logo.w}
-                          height={logo.h}
-                          className="h-7 w-auto object-contain"
-                        />
-                      ))}
+                <div className="relative z-[1] w-full h-full flex">
+                  <div className="flex-1 min-w-0 p-[clamp(28px,4.5vh,44px)] flex flex-col justify-between">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {card.chips.map((chip, ci) => (
+                          <span
+                            key={ci}
+                            className="inline-flex items-center rounded-full px-3 py-1 font-b1-b-14"
+                            style={{ background: chip.bg, color: chip.text }}
+                          >
+                            {t(chip.label)}
+                          </span>
+                        ))}
+                      </div>
+                      <h3
+                        className="m-0 mt-[clamp(20px,3.2vh,28px)] font-h4-b-32 whitespace-pre-line"
+                        style={{ color: theme.text, lineHeight: 1.22 }}
+                      >
+                        {t(card.accent)}
+                      </h3>
+                      <p
+                        className="m-0 mt-[clamp(14px,2vh,20px)] font-h7-m-16"
+                        style={{ color: theme.muted, lineHeight: 1.5 }}
+                      >
+                        {t(card.description)}
+                      </p>
                     </div>
-                  )}
-                  <span className="font-b1-b-14 whitespace-nowrap">
-                    {t(card.cta)} →
-                  </span>
+
+                    <div className="flex items-end justify-between gap-4">
+                      {card.logos && (
+                        <div className="flex items-end gap-5">
+                          {card.logos.map((logo) => (
+                            <Image
+                              key={logo.src}
+                              src={logo.src}
+                              alt={logo.alt}
+                              width={logo.w}
+                              height={logo.h}
+                              className="h-7 w-auto object-contain"
+                            />
+                          ))}
+                        </div>
+                      )}
+                      <span
+                        className="font-b1-b-14 whitespace-nowrap inline-flex items-center gap-1.5 transition-transform duration-300 group-hover:translate-x-1"
+                        style={{ color: theme.accent }}
+                      >
+                        {t(card.cta)} →
+                      </span>
+                    </div>
+                  </div>
+
+                  <div
+                    className="shrink-0 relative overflow-hidden"
+                    style={{
+                      height: "100%",
+                      aspectRatio: "395 / 784",
+                      background: theme.imageBg,
+                    }}
+                  >
+                    {card.image && (
+                      <Image
+                        src={card.image}
+                        alt=""
+                        fill
+                        sizes="clamp(180px, 25vh, 285px)"
+                        className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.04]"
+                        priority={i < 2}
+                      />
+                    )}
+                  </div>
                 </div>
               </a>
             );

@@ -17,6 +17,14 @@ export function Hero() {
       className="relative overflow-hidden min-h-[100vh] bg-gradient-to-b from-white via-white to-[var(--action-on-primary)] max-md:min-h-0 max-md:pb-[72px]"
     >
       <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 60% at 10% 100%, rgba(0, 80, 240, 0.18) 0%, rgba(0, 80, 240, 0) 100%)",
+        }}
+      />
+      <div
         className="relative"
         style={{
           width: "min(1600px, calc(100%))",

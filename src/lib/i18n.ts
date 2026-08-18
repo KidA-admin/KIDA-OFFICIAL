@@ -31,40 +31,138 @@ export const hero = {
 
 export type CarouselLogo = { src: string; alt: string; w: number; h: number };
 
+export type CarouselTag = { label: Copy; bg: string; text: string };
+
+export type CarouselTheme = {
+  cardBg: string;
+  text: string;
+  muted: string;
+  accent: string;
+  imageBg: string;
+};
+
 export const carouselCards: {
   href: string;
   category: Copy;
   title: string;
-  image?: string;
+  accent: Copy;
+  description: Copy;
+  chips: CarouselTag[];
+  theme: CarouselTheme;
   cta: Copy;
+  image?: string;
   logos?: CarouselLogo[];
 }[] = [
   {
     href: "#noctview",
     category: { kr: "이미지·영상 솔루션", en: "Image & Video Solution" },
     title: "Noctview",
-    image: "/carousel-1.png",
+    accent: {
+      kr: "어둠의 한계를 넘어,\n선명한 시야로",
+      en: "Beyond darkness,\ninto clarity",
+    },
+    description: {
+      kr: "저조도 환경에서 시야와 정보의 활용 가능성을 확장하는 이미지 & 영상 솔루션",
+      en: "An image & video solution that extends visibility in low-light environments.",
+    },
+    chips: [
+      {
+        label: { kr: "이미지·영상 솔루션", en: "Image & Video" },
+        bg: "#ede4ff",
+        text: "#4a2fc9",
+      },
+      {
+        label: { kr: "Low-light HDR", en: "Low-light HDR" },
+        bg: "#4a2fc9",
+        text: "#ffffff",
+      },
+    ],
+    theme: {
+      cardBg: "#ffffff",
+      text: "#150b38",
+      muted: "#5f5580",
+      accent: "#6b4ce6",
+      imageBg:
+        "linear-gradient(135deg, #f2ebff 0%, #d0bcff 100%)",
+    },
     cta: { kr: "서비스 둘러보기", en: "Explore" },
-    logos: [{ src: "/noctview-logo.svg", alt: "Noctview", w: 663, h: 133 }],
+    image: "/carousel-1.png",
+    logos: [{ src: "/noctview-logo-black.svg", alt: "Noctview", w: 663, h: 133 }],
   },
   {
     href: "#brand-operation",
     category: { kr: "브랜드 운영", en: "Brand Operation" },
     title: "TSAR BOMBA · INGERSOLL",
-    image: "/carousel-2.png",
+    accent: {
+      kr: "브랜드의 정체성을 지키며\n오래 성장시킵니다",
+      en: "We grow brands\nwhile keeping their identity",
+    },
+    description: {
+      kr: "브랜드의 정체성을 유지하며 국내 유통·콘텐츠·고객 경험을 함께 운영합니다.",
+      en: "We operate distribution, content and customer experience while protecting each brand's identity.",
+    },
+    chips: [
+      {
+        label: { kr: "브랜드 운영", en: "Brand Operation" },
+        bg: "#fce7dd",
+        text: "#8a3427",
+      },
+      {
+        label: { kr: "TSAR BOMBA · INGERSOLL", en: "TSAR BOMBA · INGERSOLL" },
+        bg: "#8a3427",
+        text: "#ffffff",
+      },
+    ],
+    theme: {
+      cardBg: "#ffffff",
+      text: "#1b1310",
+      muted: "#6b5b53",
+      accent: "#b0553f",
+      imageBg:
+        "linear-gradient(135deg, #f9ece3 0%, #f0ccb8 100%)",
+    },
     cta: { kr: "서비스 둘러보기", en: "Explore" },
+    image: "/carousel-2.png",
     logos: [
-      { src: "/tsarbomba-logo.svg", alt: "TSAR BOMBA", w: 93, h: 43 },
-      { src: "/ingersoll-logo.svg", alt: "INGERSOLL", w: 99, h: 33 },
+      { src: "/tsarbomba-logo-black.svg", alt: "TSAR BOMBA", w: 93, h: 43 },
+      { src: "/ingersoll-logo-black.svg", alt: "INGERSOLL", w: 99, h: 33 },
     ],
   },
   {
     href: "#lynq",
     category: { kr: "디지털 보증", en: "Digital Warranty" },
     title: "LYNQ.",
-    image: "/carousel-4.png",
+    accent: {
+      kr: "구매 이후에도\n이어지는 신뢰",
+      en: "Trust that continues\nafter purchase",
+    },
+    description: {
+      kr: "디지털 보증서와 제품 이력으로 구매 이후의 신뢰를 이어갑니다.",
+      en: "Digital warranty and product history connect trust after purchase.",
+    },
+    chips: [
+      {
+        label: { kr: "디지털 보증", en: "Digital Warranty" },
+        bg: "#ffe4d9",
+        text: "#ef3b00",
+      },
+      {
+        label: { kr: "리세일 · A/S", en: "Resale · Aftercare" },
+        bg: "#ef3b00",
+        text: "#ffffff",
+      },
+    ],
+    theme: {
+      cardBg: "#ffffff",
+      text: "#1a0e0a",
+      muted: "#6b5a52",
+      accent: "#ef3b00",
+      imageBg:
+        "linear-gradient(135deg, #ffece2 0%, #ffc6ac 100%)",
+    },
     cta: { kr: "서비스 둘러보기", en: "Explore" },
-    logos: [{ src: "/lynq-logo.svg", alt: "LYNQ", w: 122, h: 33 }],
+    image: "/carousel-4.png",
+    logos: [{ src: "/lynq-logo-color.svg", alt: "LYNQ", w: 122, h: 33 }],
   },
 ];
 
