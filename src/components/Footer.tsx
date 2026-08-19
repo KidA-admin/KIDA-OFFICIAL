@@ -10,7 +10,7 @@ export function Footer() {
 
   return (
     <footer className="bg-[#111] text-white px-[var(--edge)] pt-[70px] pb-[34px]">
-      <div className="flex justify-between gap-[60px] items-start max-md:grid">
+      <div className="flex justify-between gap-[60px] items-start max-[1100px]:grid">
         <div>
           <Image
             src="/kid-a-logo.svg"
@@ -23,7 +23,7 @@ export function Footer() {
             <T copy={footer.desc} />
           </p>
         </div>
-        <div className="text-right max-md:text-left">
+        <div className="text-right max-[1100px]:text-left">
           <span className="block text-[#777]">
             <T copy={footer.inquiry} />
           </span>
@@ -39,8 +39,8 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="mt-[30px] grid grid-cols-[130px_repeat(5,1fr)] max-md:grid-cols-1 border border-[#373737]">
-        <span className="min-h-[66px] flex items-center px-[18px] py-[14px] border-r border-[#373737] max-md:col-span-full max-md:border-r-0 max-md:border-b max-md:border-[#373737]">
+      <div className="mt-[30px] grid grid-cols-[130px_repeat(5,1fr)] max-[1100px]:grid-cols-1 border border-[#373737]">
+        <span className="min-h-[66px] flex items-center px-[18px] py-[14px] border-r border-[#373737] max-[1100px]:col-span-full max-[1100px]:border-r-0 max-[1100px]:border-b max-[1100px]:border-[#373737]">
           {footer.sitesLabel}
         </span>
         {footer.sites.map((site, idx) => (
@@ -49,8 +49,8 @@ export function Footer() {
             href={site.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`min-h-[66px] flex items-center justify-between gap-3 px-[18px] py-[14px] border-r border-[#373737] last:border-r-0 max-md:border-r-0 max-md:border-b max-md:border-[#373737] ${
-              idx === footer.sites.length - 1 ? "max-md:border-b-0" : ""
+            className={`min-h-[66px] flex items-center justify-between gap-3 px-[18px] py-[14px] border-r border-[#373737] last:border-r-0 max-[1100px]:border-r-0 max-[1100px]:border-b max-[1100px]:border-[#373737] ${
+              idx === footer.sites.length - 1 ? "max-[1100px]:border-b-0" : ""
             }`}
           >
             <Image
@@ -76,9 +76,9 @@ export function Footer() {
         개인정보보호책임자 길병준{"　|　"}070-5222-2335{"　|　"}admin@kid-a.co.kr
       </div>
 
-      <div className="mt-4 pt-[14px] border-t border-[#353535] flex justify-between text-[#666] max-md:grid max-md:gap-3">
+      <div className="mt-4 pt-[14px] border-t border-[#353535] flex justify-between text-[#666] max-[1100px]:grid max-[1100px]:gap-3">
         <span>Copyright © 2026 KID A. All Rights Reserved.</span>
-        <nav className="flex gap-6 max-md:flex-wrap">
+        <nav className="flex gap-6 max-[1100px]:flex-wrap">
           <a href="#company">{t(nav.company)}</a>
           <a href="#services">{t(nav.services)}</a>
           <a href="#top">
