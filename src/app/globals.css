@@ -226,6 +226,31 @@ button {
 @utility color-border-strong { border-color: var(--border-strong); }
 @utility color-border-point { border-color: var(--color-text-point); }
 
+/* Service carousel 3D — size variables (desktop → mobile via media query) */
+.hero-service-carousel {
+  right: 32px;
+}
+
+@media (min-width: 1700px) {
+  .hero-service-carousel {
+    right: calc(882px - 50vw);
+  }
+}
+
+.service-carousel-3d {
+  --card-w: clamp(360px, 48vw, 810px);
+  --card-h: clamp(240px, 32vw, 540px);
+  --card-gap: 40px;
+}
+
+@media (max-width: 767px) {
+  .service-carousel-3d {
+    --card-w: min(520px, calc(100vw - 40px));
+    --card-h: min(346px, calc(66.667vw - 26.667px));
+    --card-gap: 20px;
+  }
+}
+
 /* Gradient (background image) */
 @utility color-bg-gradient-bk { background-image: var(--gradient-bk); }
 @utility color-bg-gradient-bk2 { background-image: var(--gradient-bk2); }

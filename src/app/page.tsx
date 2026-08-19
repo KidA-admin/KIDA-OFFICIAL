@@ -1,5 +1,6 @@
 import { BackToTop } from "@/components/BackToTop";
 import { BrandOperation } from "@/components/BrandOperation";
+import { Closing } from "@/components/Closing";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -24,6 +25,7 @@ export default function Home() {
         <Noctview />
         <Lynq />
         <BrandOperation />
+        <Closing />
         <Contact />
       </main>
       <Footer />

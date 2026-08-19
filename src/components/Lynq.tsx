@@ -20,6 +20,7 @@ export function Lynq() {
         accent={lynq.accent}
         siteUrl={lynq.siteUrl}
         siteLogo={lynq.siteLogo}
+        logoClassName="h-6"
       />
 
       <div className="grid gap-[100px] items-center mt-[54px] grid-cols-[0.82fr_1.18fr] max-[900px]:grid-cols-1 max-[900px]:gap-10">

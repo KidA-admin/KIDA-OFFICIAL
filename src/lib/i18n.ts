@@ -563,6 +563,15 @@ export const brandOperation = {
   },
 };
 
+export const closing = {
+  desc: {
+    kr: "서로 다른 모습으로 시작된 사업이지만, 그 출발점에는 언제나 하나의 질문이 있습니다.",
+    en: "Every business may begin differently, but each starts with the same question.",
+  },
+  contactCta: { kr: "문의하기", en: "Contact" },
+  servicesCta: { kr: "서비스 보기", en: "View Services" },
+};
+
 export const contact = {
   title: {
     line1: { kr: "브랜드의 가능성을", en: "Build your brand's" },

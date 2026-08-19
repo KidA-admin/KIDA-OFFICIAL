@@ -113,6 +113,48 @@ export function Method() {
             className={`method-card mission-card ${activeIndex === 0 ? "is-active" : ""}`}
           >
             <div className="core-orbit">
+              <svg
+                className="core-orbit-track"
+                viewBox="0 0 100 100"
+                aria-hidden="true"
+              >
+                <defs>
+                  <radialGradient id="mission-orbit-dot" cx="35%" cy="28%" r="72%">
+                    <stop offset="0" stopColor="#dce7ff" />
+                    <stop offset="0.28" stopColor="#6d9eff" />
+                    <stop offset="1" stopColor="#0050f0" />
+                  </radialGradient>
+                </defs>
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="44"
+                  fill="none"
+                  stroke="#0050f0"
+                  strokeOpacity="0.18"
+                  strokeWidth="3"
+                  vectorEffect="non-scaling-stroke"
+                  shapeRendering="geometricPrecision"
+                />
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="44"
+                  fill="none"
+                  stroke="#6d9eff"
+                  strokeWidth="1.5"
+                  vectorEffect="non-scaling-stroke"
+                  shapeRendering="geometricPrecision"
+                />
+                <g className="core-orbit-dot-path">
+                  <circle
+                    cx="6"
+                    cy="50"
+                    r="1.6"
+                    fill="url(#mission-orbit-dot)"
+                  />
+                </g>
+              </svg>
               <AtomOrbit />
             </div>
             <span className="method-en">{method.mission.en}</span>
@@ -224,6 +266,32 @@ export function Method() {
           aspect-ratio: 1;
           transform: translateX(-50%);
         }
+        .core-orbit-track {
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          width: 100%;
+          height: 100%;
+          overflow: visible;
+          pointer-events: none;
+        }
+        .core-orbit-dot-path {
+          transform-origin: 50px 50px;
+          animation: mission-orbit-dot 12s linear infinite;
+          filter: drop-shadow(0 0 3px rgba(109, 158, 255, 0.75));
+        }
+        .core-orbit :global(canvas) {
+          position: relative;
+          z-index: 1;
+        }
+        @keyframes mission-orbit-dot {
+          from {
+            transform: rotate(-30deg);
+          }
+          to {
+            transform: rotate(330deg);
+          }
+        }
         .mission-card .method-en {
           color: var(--color-text-point);
           font-size: var(--fs-h5);
@@ -248,6 +316,12 @@ export function Method() {
             margin: 0 auto;
             width: 100%;
             max-width: 360px;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .core-orbit-dot-path {
+            animation: none;
+            transform: rotate(-30deg);
           }
         }
       `}</style>

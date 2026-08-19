@@ -2,9 +2,58 @@
 
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
-import { Suspense, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import type { Group, Mesh } from "three";
+import type { Group } from "three";
+
+function useBrushedMetalTexture() {
+  const texture = useMemo(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 512;
+    canvas.height = 512;
+    const context = canvas.getContext("2d");
+    if (!context) return null;
+
+    context.fillStyle = "#bfc0c2";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Deterministic, tightly spaced hairlines create a brushed-metal response
+    // without loading a low-resolution bitmap.
+    let seed = 4187;
+    const random = () => {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
+
+    for (let index = 0; index < 1100; index += 1) {
+      const y = random() * canvas.height;
+      const light = random() > 0.52;
+      const opacity = 0.035 + random() * 0.16;
+      context.beginPath();
+      context.moveTo(-32, y);
+      context.lineTo(canvas.width + 32, y + (random() - 0.5) * 1.2);
+      context.lineWidth = 0.25 + random() * 0.9;
+      context.strokeStyle = light
+        ? `rgba(255,255,255,${opacity})`
+        : `rgba(35,37,42,${opacity})`;
+      context.stroke();
+    }
+
+    const brushed = new THREE.CanvasTexture(canvas);
+    brushed.wrapS = THREE.RepeatWrapping;
+    brushed.wrapT = THREE.RepeatWrapping;
+    brushed.repeat.set(2.5, 2.5);
+    brushed.center.set(0.5, 0.5);
+    brushed.rotation = -0.38;
+    brushed.anisotropy = 8;
+    brushed.colorSpace = THREE.NoColorSpace;
+    brushed.needsUpdate = true;
+    return brushed;
+  }, []);
+
+  useEffect(() => () => texture?.dispose(), [texture]);
+  return texture;
+}
 
 function BandRing({
   outerR = 1.7,
@@ -15,6 +64,7 @@ function BandRing({
   innerR?: number;
   depth?: number;
 }) {
+  const brushedTexture = useBrushedMetalTexture();
   const geometry = useMemo(() => {
     const shape = new THREE.Shape();
     shape.absarc(0, 0, outerR, 0, Math.PI * 2, false);
@@ -37,11 +87,26 @@ function BandRing({
   return (
     <mesh geometry={geometry} castShadow>
       <meshPhysicalMaterial
-        color="#e8e8ec"
-        metalness={1}
-        roughness={0.22}
-        clearcoat={0.5}
-        clearcoatRoughness={0.1}
+        attach="material-0"
+        color="#3a3d43"
+        metalness={0.56}
+        roughness={0.72}
+        roughnessMap={brushedTexture ?? undefined}
+        bumpMap={brushedTexture ?? undefined}
+        bumpScale={0.025}
+        clearcoat={0.03}
+        clearcoatRoughness={0.82}
+      />
+      <meshPhysicalMaterial
+        attach="material-1"
+        color="#1c1f24"
+        metalness={0.54}
+        roughness={0.74}
+        roughnessMap={brushedTexture ?? undefined}
+        bumpMap={brushedTexture ?? undefined}
+        bumpScale={0.02}
+        clearcoat={0.02}
+        clearcoatRoughness={0.84}
       />
     </mesh>
   );
@@ -49,31 +114,26 @@ function BandRing({
 
 function Scene() {
   const sphereSpin = useRef<Group>(null);
-  const ring1 = useRef<Group>(null);
-  const ring2 = useRef<Group>(null);
-  const ring3 = useRef<Group>(null);
-  const orbitDot = useRef<Mesh>(null);
-  const dotAngle = useRef(0);
-  const ORBIT_R = 2.0;
-  const RING_SPIN_SPEED = 0.4;
+  const ringA = useRef<Group>(null);
+  const ringB = useRef<Group>(null);
+  const ringC = useRef<Group>(null);
 
   useFrame((_, delta) => {
-    if (sphereSpin.current) sphereSpin.current.rotation.y += delta * 1.2;
-    if (ring1.current) ring1.current.rotation.y += delta * 0.45;
-    // Ring 2 & 3 both rotate around the shared intersection axis (tilted-frame X)
-    // → both planes tilt around X but still contain X → intersection stays fixed
-    if (ring2.current) ring2.current.rotation.x += delta * RING_SPIN_SPEED;
-    if (ring3.current) ring3.current.rotation.x -= delta * 0.35;
-    // Orbiting blue dot along the outer circle — speed matches ring 2's spin
-    if (orbitDot.current) {
-      dotAngle.current += delta * RING_SPIN_SPEED;
-      orbitDot.current.position.x = Math.cos(dotAngle.current) * ORBIT_R;
-      orbitDot.current.position.y = Math.sin(dotAngle.current) * ORBIT_R;
+    if (sphereSpin.current) sphereSpin.current.rotation.y += delta * 0.45;
+    if (ringA.current) {
+      ringA.current.rotation.x += delta * 0.34;
+    }
+    if (ringB.current) {
+      // Match ring A's speed so their perpendicular star angle never closes.
+      ringB.current.rotation.x += delta * 0.34;
+    }
+    if (ringC.current) {
+      ringC.current.rotation.x += delta * 0.32;
     }
   });
 
   return (
-    <group>
+    <group rotation={[0, -0.12, 0]}>
       {/* Sphere at its original tilt — independent of rings */}
       <group rotation={[-Math.PI / 6, 0, Math.PI / 6]}>
         <group ref={sphereSpin}>
@@ -107,18 +167,16 @@ function Scene() {
         </group>
       </group>
 
-      {/* Ring 2 & 3 in their own frame — this frame's local X = the fixed intersection direction.
-          Rotation aims X toward lower-right of screen (about 4-5 o'clock). */}
+      {/* Every ribbon completes a continuous turn. The two large ribbons
+          share a speed so their perpendicular star angle stays intact. */}
       <group rotation={[0, -Math.PI / 2.6, -Math.PI / 14]}>
-        {/* Ring 2: XY plane (contains local X) — rotates around local X → plane tilts but keeps X */}
-        <group ref={ring2}>
-          <BandRing outerR={1.77} innerR={1.65} depth={0.16} />
+        <group ref={ringA}>
+          <BandRing outerR={1.77} innerR={1.61} depth={0.16} />
         </group>
 
-        {/* Ring 3: XZ plane (also contains local X) — rotates around local X too */}
-        <group ref={ring3}>
+        <group ref={ringB}>
           <group rotation={[Math.PI / 2, 0, 0]}>
-            <BandRing outerR={1.77} innerR={1.65} depth={0.16} />
+            <BandRing outerR={1.77} innerR={1.61} depth={0.16} />
           </group>
         </group>
 
@@ -151,34 +209,12 @@ function Scene() {
         </group>
       </group>
 
-      {/* Ring 1: smallest, innermost — separate own tilt & axis */}
-      <group ref={ring1}>
-        <group rotation={[0.8, 1.8, 0.3]}>
-          <BandRing outerR={1.51} innerR={1.4} depth={0.14} />
+      {/* Keep the initial tilt separate from the animated local axis so this
+          ribbon makes a clean, continuous 360-degree turn. */}
+      <group rotation={[0.8, 1.8, 0.3]}>
+        <group ref={ringC}>
+          <BandRing outerR={1.51} innerR={1.36} depth={0.14} />
         </group>
-      </group>
-
-      {/* Outer blue orbit circle + dot moving along it at ring 2's spin speed */}
-      <group>
-        <mesh>
-          <torusGeometry args={[ORBIT_R, 0.008, 8, 220]} />
-          <meshStandardMaterial
-            color="#0050f0"
-            emissive="#0050f0"
-            emissiveIntensity={0.7}
-            roughness={0.4}
-          />
-        </mesh>
-        <mesh ref={orbitDot} position={[ORBIT_R, 0, 0]}>
-          <sphereGeometry args={[0.075, 24, 24]} />
-          <meshStandardMaterial
-            color="#0050f0"
-            emissive="#0050f0"
-            emissiveIntensity={1}
-            metalness={0.3}
-            roughness={0.2}
-          />
-        </mesh>
       </group>
     </group>
   );
@@ -188,7 +224,7 @@ export default function AtomOrbit() {
   return (
     <Canvas
       shadows
-      dpr={[1, 2]}
+      dpr={[1.5, 2.5]}
       camera={{ position: [0, 0, 5.8], fov: 42 }}
       gl={{ antialias: true, alpha: true, premultipliedAlpha: false }}
       onCreated={({ gl }) => {
@@ -196,7 +232,7 @@ export default function AtomOrbit() {
       }}
       style={{ width: "100%", height: "100%" }}
     >
-      <ambientLight intensity={0.28} />
+      <ambientLight intensity={0.34} />
       {/* Main key light — creates strong shading gradient across sphere */}
       <directionalLight
         position={[4, 5, 4]}

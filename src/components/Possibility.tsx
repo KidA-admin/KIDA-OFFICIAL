@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import { possibility } from "@/lib/i18n";
 import { useLanguage } from "./LanguageProvider";
 import { Reveal } from "./Reveal";
@@ -39,15 +38,18 @@ export function Possibility() {
 
           {/* Arrow track: dots at each column start + line + arrow head */}
           <div className="row track-row" aria-hidden="true">
-            <div className="cell first" />
             <div className="track">
               <span className="track-line" />
-              <span className="track-dot" style={{ left: "0%" }} />
-              <span className="track-dot" style={{ left: "33.333%" }} />
-              <span className="track-dot" style={{ left: "66.666%" }} />
-              <span className="track-arrow">
-                <ArrowRight strokeWidth={1.5} />
-              </span>
+              <div className="track-points">
+                {["#A7BADE", "#6D9EFF", "#0050F0"].map((color, i) => (
+                  <span
+                    key={color}
+                    className="track-dot"
+                    style={{ gridColumn: i + 2, backgroundColor: color }}
+                  />
+                ))}
+              </div>
+              <span className="track-arrow" />
             </div>
           </div>
 
@@ -147,38 +149,44 @@ export function Possibility() {
           }
           .track {
             position: relative;
-            grid-column: 2 / -1;
+            grid-column: 1 / -1;
             height: 12px;
+          }
+          .track-points {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            grid-template-columns: 0.85fr 1fr 1fr 1fr;
+            column-gap: 20px;
           }
           .track-line {
             position: absolute;
             left: 0;
-            right: 26px;
+            right: 0;
             top: 50%;
-            height: 1px;
-            background: var(--color-text-point);
+            height: 2px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #d9d9d9 0%, #0050f0 100%);
             transform: translateY(-50%);
           }
           .track-dot {
-            position: absolute;
-            top: 50%;
-            transform: translate(-50%, -50%);
+            position: relative;
+            align-self: center;
+            justify-self: start;
+            transform: translateX(-50%);
             width: 10px;
             height: 10px;
             border-radius: 50%;
-            background: var(--color-text-point);
           }
           .track-arrow {
             position: absolute;
-            right: 0;
+            right: 2px;
             top: 50%;
-            transform: translateY(-50%);
-            display: inline-flex;
-            color: var(--color-text-point);
-          }
-          .track-arrow :global(svg) {
-            width: 20px;
-            height: 20px;
+            width: 9px;
+            height: 9px;
+            border-top: 2px solid #0050f0;
+            border-right: 2px solid #0050f0;
+            transform: translateY(-50%) rotate(45deg);
           }
 
           @media (max-width: 900px) {
@@ -189,6 +197,10 @@ export function Possibility() {
               margin-top: 50px;
             }
             .row {
+              grid-template-columns: 100px 1fr 1fr 1fr;
+              column-gap: 14px;
+            }
+            .track-points {
               grid-template-columns: 100px 1fr 1fr 1fr;
               column-gap: 14px;
             }

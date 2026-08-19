@@ -13,6 +13,7 @@ export function ServiceHead({
   accent,
   siteUrl,
   siteLogo,
+  logoClassName = "h-7",
 }: {
   kicker: Copy;
   category: Copy;
@@ -21,6 +22,7 @@ export function ServiceHead({
   accent: Copy;
   siteUrl: string;
   siteLogo: string;
+  logoClassName?: string;
 }) {
   return (
     <header className="relative">
@@ -50,7 +52,7 @@ export function ServiceHead({
         target="_blank"
         rel="noopener noreferrer"
       >
-        <img src={siteLogo} className="h-10"/>
+        <img src={siteLogo} alt="" className={`${logoClassName} w-auto`} />
         <span className="go">↗</span>
       </a>
       <style jsx>{`
