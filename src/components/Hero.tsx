@@ -27,7 +27,7 @@ export function Hero() {
       <div
         className="relative pt-[calc(var(--header-h)+92px)] px-8 pb-10 max-md:pt-[calc(var(--header-h)+28px)] max-md:px-5 max-md:pb-0"
         style={{
-          width: "min(1600px, calc(100%))",
+          width: "min(1760px, 100%)",
           margin: "0 auto",
           minHeight: "100vh",
         }}

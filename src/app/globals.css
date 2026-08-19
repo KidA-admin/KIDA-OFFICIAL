@@ -231,12 +231,6 @@ button {
   right: 32px;
 }
 
-@media (min-width: 1700px) {
-  .hero-service-carousel {
-    right: calc(882px - 50vw);
-  }
-}
-
 .service-carousel-3d {
   --card-w: clamp(360px, 48vw, 810px);
   --card-h: clamp(240px, 32vw, 540px);
