@@ -76,11 +76,11 @@ export function Method() {
     <section id="company" className="relative bg-black text-white overflow-hidden">
       <div className="method-grid wrap grid gap-[110px] py-[100px_140px] max-[900px]:gap-[50px]">
         <div className="self-start h-max pt-20 sticky top-[calc(var(--header-h)+90px)] max-[900px]:relative max-[900px]:top-auto max-[900px]:pt-0">
-          <h2 className="m-0 font-h1-b-72 max-[900px]:font-h3-b-48">
+          <h2 className="method-title m-0 font-h1-b-72 max-[900px]:font-h3-b-48">
             {method.title.map((word, i) => (
               <span
                 key={i}
-                className={`block m-4 max-[900px]:m-2 ${
+                className={`block ${
                   word.accent ? "color-point" : ""
                 }`}
               >
@@ -88,6 +88,11 @@ export function Method() {
               </span>
             ))}
           </h2>
+          <TH
+            copy={method.intro}
+            as="p"
+            className="method-intro max-w-[560px]"
+          />
         </div>
         <div ref={flowRef} className="relative grid gap-5">
           <div
@@ -157,13 +162,15 @@ export function Method() {
               </svg>
               <AtomOrbit />
             </div>
-            <span className="method-en">{method.mission.en}</span>
-            <h3 className="mt-1 mb-1.5 font-h5-sb-24">{t(method.mission.title)}</h3>
-            <TH
-              copy={method.mission.body}
-              as="p"
-              className="mx-auto max-w-[38ch] text-[#ddd]"
-            />
+            <div className="mission-copy">
+              <span className="method-en">{method.mission.en}</span>
+              <h3 className="font-h5-sb-24">{t(method.mission.title)}</h3>
+              <TH
+                copy={method.mission.body}
+                as="p"
+                className="mission-description"
+              />
+            </div>
           </article>
           {method.cards.map((card, i) => {
             const idx = i + 1;
@@ -177,7 +184,7 @@ export function Method() {
               >
                 <h3 className="m-0 font-h3-b-48 max-[900px]:font-h4-b-32">{t(card.title)}</h3>
                 <span className="pill">{t(card.pill)}</span>
-                <TH copy={card.body} as="p" className="max-w-[38ch] mt-[22px]" />
+                <TH copy={card.body} as="p" className="card-description max-w-[44ch]" />
               </article>
             );
           })}
@@ -187,6 +194,18 @@ export function Method() {
       <style jsx>{`
         :global(.method-grid) {
           grid-template-columns: 0.8fr 1.2fr;
+        }
+        .method-title {
+          display: grid;
+          gap: 0.08em;
+          line-height: 0.98;
+        }
+        :global(.method-intro) {
+          margin: 42px 0 0;
+          color: #a2a2a2;
+          font-size: clamp(16px, 1.05vw, 18px);
+          line-height: 1.8;
+          font-weight: 400;
         }
         @media (max-width: 900px) {
           :global(.method-grid) {
@@ -251,20 +270,18 @@ export function Method() {
           border-radius: 99px;
         }
         .mission-card {
-          min-height: 615px;
-          padding: 30px 42px;
+          min-height: 680px;
+          padding: 32px 42px 42px;
           text-align: center;
-          justify-content: flex-end;
+          justify-content: flex-start;
           color: #fff;
         }
         .mission-card .core-orbit {
-          position: absolute;
-          left: 50%;
-          top: 34px;
-          width: 450px;
-          max-width: 92%;
+          position: relative;
+          flex: 0 0 auto;
+          width: min(450px, 92%);
           aspect-ratio: 1;
-          transform: translateX(-50%);
+          margin: 0 auto;
         }
         .core-orbit-track {
           position: absolute;
@@ -298,7 +315,40 @@ export function Method() {
           line-height: var(--lh-h5);
           font-weight: var(--fw-h5);
         }
+        .mission-copy {
+          position: relative;
+          z-index: 2;
+          width: 100%;
+          margin-top: 20px;
+        }
+        .mission-copy h3 {
+          max-width: 24ch;
+          margin: 8px auto 14px;
+          text-wrap: balance;
+        }
+        :global(.mission-description) {
+          max-width: 48ch;
+          margin: 0 auto;
+          color: #d8d8d8;
+          font-size: clamp(15px, 0.95vw, 17px);
+          line-height: 1.7;
+        }
+        :global(.card-description) {
+          margin: 24px 0 0;
+          color: currentColor;
+          font-size: clamp(16px, 1vw, 18px);
+          line-height: 1.75;
+        }
         @media (max-width: 900px) {
+          .method-title {
+            gap: 0.1em;
+            line-height: 1.02;
+          }
+          :global(.method-intro) {
+            margin-top: 30px;
+            font-size: 16px;
+            line-height: 1.75;
+          }
           .method-card {
             padding: 34px 26px;
             min-height: 220px;
@@ -306,16 +356,41 @@ export function Method() {
           .mission-card {
             min-height: 0;
             justify-content: flex-start;
-            gap: 24px;
+            padding: 26px 22px 34px;
           }
           .mission-card .core-orbit {
-            position: relative;
-            top: auto;
-            left: auto;
-            transform: none;
-            margin: 0 auto;
-            width: 100%;
-            max-width: 360px;
+            width: min(320px, 86%);
+          }
+          .mission-copy {
+            margin-top: 12px;
+          }
+          .mission-copy h3 {
+            margin-top: 6px;
+            font-size: clamp(20px, 5.6vw, 24px);
+          }
+          :global(.mission-description) {
+            font-size: 15px;
+            line-height: 1.65;
+          }
+          :global(.card-description) {
+            margin-top: 20px;
+            font-size: 16px;
+            line-height: 1.7;
+          }
+        }
+        @media (max-width: 480px) {
+          .method-title {
+            font-size: clamp(38px, 12vw, 48px);
+          }
+          .mission-card .method-en {
+            font-size: 20px;
+          }
+          .mission-card .core-orbit {
+            width: min(270px, 80vw);
+          }
+          :global(.mission-description br),
+          :global(.card-description br) {
+            display: none;
           }
         }
         @media (prefers-reduced-motion: reduce) {

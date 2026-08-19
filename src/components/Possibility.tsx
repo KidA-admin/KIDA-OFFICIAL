@@ -20,6 +20,7 @@ export function Possibility() {
           <p className="pm-desc">
             <T copy={possibility.desc} />
           </p>
+          <TH copy={possibility.body} as="p" className="pm-body" />
         </Reveal>
 
         <Reveal className="matrix">
@@ -32,6 +33,7 @@ export function Possibility() {
               <div key={i} className="cell phase">
                 <div className="phase-name">{t(phase.name)}</div>
                 <div className="phase-sub">{t(phase.sub)}</div>
+                <div className="phase-detail">{t(phase.desc)}</div>
               </div>
             ))}
           </div>
@@ -57,9 +59,18 @@ export function Possibility() {
           {possibility.rows.map((row, i) => (
             <div key={i} className="row data-row">
               <div className="cell first brand">{t(row.brand)}</div>
-              <div className="cell body">{t(row.explore)}</div>
-              <div className="cell body">{t(row.reframe)}</div>
-              <div className="cell body">{t(row.expand)}</div>
+              <div className="cell body">
+                <span className="body-label">{t(row.explore.label)}</span>
+                <span>{t(row.explore.text)}</span>
+              </div>
+              <div className="cell body">
+                <span className="body-label">{t(row.reframe.label)}</span>
+                <span>{t(row.reframe.text)}</span>
+              </div>
+              <div className="cell body">
+                <span className="body-label">{t(row.expand.label)}</span>
+                <span>{t(row.expand.text)}</span>
+              </div>
             </div>
           ))}
         </Reveal>
@@ -88,31 +99,54 @@ export function Possibility() {
             color: var(--color-text-point);
           }
           .pm-desc {
-            margin: 22px 0 0;
-            font-size: var(--fs-h5);
-            line-height: var(--lh-h5);
+            max-width: 980px;
+            margin: 28px 0 0;
+            font-size: clamp(20px, 1.55vw, 24px);
+            line-height: 1.5;
             color: #555;
+          }
+          :global(.pm-body) {
+            max-width: 1040px;
+            margin: 42px 0 0;
+            font-size: clamp(16px, 1.05vw, 18px);
+            line-height: 2;
+            color: #666;
           }
           :global(.matrix) {
             margin-top: 80px;
           }
           .row {
             display: grid;
-            grid-template-columns: 0.85fr 1fr 1fr 1fr;
-            column-gap: 20px;
+            grid-template-columns: minmax(190px, 0.85fr) repeat(3, 1fr);
+            column-gap: 32px;
           }
           .head-row {
-            padding-bottom: 16px;
+            padding-bottom: 22px;
+          }
+          .head-row .cell {
+            justify-content: flex-start;
+          }
+          .head-row .phase:nth-child(2) {
+            padding-top: 3px;
+          }
+          .head-row .first {
+            justify-content: flex-end;
           }
           .track-row {
             padding: 4px 0 16px;
           }
           .data-row {
-            padding: 34px 0;
+            padding: 42px 0;
             border-top: 1px solid #e6e6e2;
+          }
+          .data-row .cell {
+            justify-content: flex-start;
           }
           .data-row:last-child {
             border-bottom: 1px solid #e6e6e2;
+          }
+          .track-row + .data-row {
+            border-top: 0;
           }
           .cell {
             display: flex;
@@ -121,10 +155,12 @@ export function Possibility() {
           }
           .division-label {
             display: inline-block;
-            font-size: 13px;
-            font-weight: 600;
+            font-size: clamp(16px, 1.1vw, 18px);
+            line-height: 1.3;
+            font-weight: 700;
             color: var(--color-text-point);
-            letter-spacing: 0.08em;
+            letter-spacing: 0.06em;
+            transform: translateY(18px);
           }
           .phase-name {
             font-size: var(--fs-h5);
@@ -133,9 +169,17 @@ export function Possibility() {
             color: var(--color-text-strong);
           }
           .phase-sub {
-            margin-top: 6px;
-            font-size: 14px;
+            margin-top: 8px;
+            font-size: 16px;
+            line-height: 1.55;
             color: #666;
+          }
+          .phase-detail {
+            max-width: 30ch;
+            margin-top: 12px;
+            color: #767676;
+            font-size: clamp(14px, 0.9vw, 16px);
+            line-height: 1.7;
           }
           .brand {
             font-size: var(--fs-h5);
@@ -144,8 +188,17 @@ export function Possibility() {
             color: var(--color-text-strong);
           }
           .body {
-            font-size: var(--fs-b1);
+            font-size: clamp(15px, 0.98vw, 17px);
+            line-height: 1.65;
             color: #555;
+            gap: 10px;
+          }
+          .body-label {
+            font-size: clamp(15px, 0.95vw, 16px);
+            line-height: 1.3;
+            font-weight: 700;
+            color: var(--color-text-point);
+            letter-spacing: 0.04em;
           }
           .track {
             position: relative;
@@ -156,15 +209,15 @@ export function Possibility() {
             position: absolute;
             inset: 0;
             display: grid;
-            grid-template-columns: 0.85fr 1fr 1fr 1fr;
-            column-gap: 20px;
+            grid-template-columns: minmax(190px, 0.85fr) repeat(3, 1fr);
+            column-gap: 32px;
           }
           .track-line {
             position: absolute;
             left: 0;
             right: 0;
             top: 50%;
-            height: 2px;
+            height: 3px;
             border-radius: 999px;
             background: linear-gradient(90deg, #d9d9d9 0%, #0050f0 100%);
             transform: translateY(-50%);
@@ -182,14 +235,14 @@ export function Possibility() {
             position: absolute;
             right: 2px;
             top: 50%;
-            width: 9px;
-            height: 9px;
-            border-top: 2px solid #0050f0;
-            border-right: 2px solid #0050f0;
+            width: 10px;
+            height: 10px;
+            border-top: 3px solid #0050f0;
+            border-right: 3px solid #0050f0;
             transform: translateY(-50%) rotate(45deg);
           }
 
-          @media (max-width: 900px) {
+          @media (max-width: 1100px) {
             :global(.possibility-section) {
               padding: 120px 0 140px;
             }
@@ -197,33 +250,55 @@ export function Possibility() {
               margin-top: 50px;
             }
             .row {
-              grid-template-columns: 100px 1fr 1fr 1fr;
-              column-gap: 14px;
+              grid-template-columns: 140px repeat(3, 1fr);
+              column-gap: 20px;
             }
             .track-points {
-              grid-template-columns: 100px 1fr 1fr 1fr;
-              column-gap: 14px;
+              grid-template-columns: 140px repeat(3, 1fr);
+              column-gap: 20px;
             }
             .phase-name {
               font-size: var(--fs-h6);
               line-height: var(--lh-h6);
             }
             .phase-sub {
-              font-size: 12px;
+              font-size: 15px;
+            }
+            .phase-detail {
+              font-size: 14px;
+              line-height: 1.65;
             }
             .brand {
               font-size: var(--fs-h6);
               line-height: var(--lh-h6);
             }
             .body {
-              font-size: 13px;
+              font-size: 15px;
+              line-height: 1.65;
             }
             .data-row {
-              padding: 24px 0;
+              padding: 32px 0;
             }
           }
 
-          @media (max-width: 640px) {
+          @media (max-width: 760px) {
+            :global(.possibility-section) {
+              padding: 90px 0 110px;
+            }
+            .pm-title {
+              font-size: clamp(36px, 10vw, 48px);
+              line-height: 1.08;
+            }
+            .pm-desc {
+              margin-top: 24px;
+              font-size: 19px;
+              line-height: 1.55;
+            }
+            :global(.pm-body) {
+              margin-top: 32px;
+              font-size: 16px;
+              line-height: 1.9;
+            }
             .row {
               grid-template-columns: 1fr;
               column-gap: 0;
@@ -235,16 +310,20 @@ export function Possibility() {
               display: none;
             }
             .data-row {
-              padding: 22px 0;
-              gap: 10px;
+              padding: 30px 0;
+              gap: 24px;
             }
-            .body::before {
-              content: attr(data-label);
-              display: block;
-              font-size: 11px;
-              color: var(--color-text-point);
-              font-weight: 600;
-              margin-bottom: 2px;
+            .brand {
+              padding-bottom: 6px;
+              font-size: 22px;
+            }
+            .body {
+              gap: 8px;
+              font-size: 16px;
+              line-height: 1.7;
+            }
+            .body-label {
+              font-size: 15px;
             }
           }
         `}</style>

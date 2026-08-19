@@ -35,6 +35,7 @@ export function Lynq() {
             >
               <h3 className="m-0 font-h5-sb-24">{t(step.title)}</h3>
               <p className="mt-[5px] text-[#777]">{t(step.body)}</p>
+              <p className="mt-[7px] text-[#999] font-b3-r-14">{t(step.desc)}</p>
             </Reveal>
           ))}
         </div>
@@ -52,7 +53,7 @@ export function Lynq() {
               ry="223"
               fill="none"
               stroke="rgba(0, 80, 240, 0.6)"
-              strokeWidth="1"
+              strokeWidth="2"
             />
             <circle
               r="6"
@@ -72,7 +73,7 @@ export function Lynq() {
             <div className="phone">
               <img
                 className="phone-screen-img"
-                src="/alimtalk.png"
+                src="/lynq-alimtalk-card.png"
                 alt="LYNQ 알림톡 미리보기"
               />
             </div>
@@ -195,65 +196,94 @@ export function Lynq() {
           transform: rotate(40deg);
           overflow: visible;
           pointer-events: none;
+          z-index: 1;
         }
         .phone-stack {
+          --phone-width: 330px;
           position: relative;
-          width: 330px;
+          width: 470px;
           max-width: 100%;
-          height: 590px;
+          height: 650px;
         }
-        .phone-ghost,
-        .phone {
+        .phone-ghost {
           position: absolute;
-          inset: 0;
-          border: 2px solid #ddd;
-          border-radius: 42px;
-          background: #f7f7f7;
+          left: 50%;
+          top: 50%;
+          width: calc(var(--phone-width) + 14px);
+          aspect-ratio: 304 / 547;
+          border: 1px solid #d9d9d9;
+          border-radius: 35px;
+          background: #fff;
+          overflow: hidden;
+        }
+        .phone-ghost::before {
+          content: "";
+          position: absolute;
+          inset: 7px;
+          border-radius: 29px;
+          background: #f1f1ef;
         }
         .phone-ghost.one {
-          transform: translate(54px, -30px) rotate(5deg);
-          opacity: 0.52;
+          transform: translate(calc(-50% + 48px), calc(-50% - 20px)) rotate(5.63deg);
+          opacity: 0.68;
         }
         .phone-ghost.two {
-          transform: translate(-44px, 12px) rotate(-4deg);
-          opacity: 0.38;
+          transform: translate(calc(-50% - 42px), calc(-50% + 12px)) rotate(-4deg);
+          opacity: 0.45;
         }
         .phone {
+          position: absolute;
+          left: 50%;
+          top: 50%;
           z-index: 2;
-          border: 5px solid #111;
-          background: #c3d7e8;
+          width: var(--phone-width);
+          aspect-ratio: 291 / 533;
+          box-sizing: border-box;
+          border: 2px solid #1b1b1b;
+          border-radius: 14.5% / 8%;
+          background: transparent;
           box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18);
-          overflow: hidden;
+          overflow: visible;
+          transform: translate(-50%, -50%);
+          isolation: isolate;
         }
         .phone::before {
           content: "";
           position: absolute;
-          left: 50%;
-          top: 10px;
-          width: 92px;
-          height: 26px;
-          border-radius: 99px;
-          background: #050505;
-          transform: translateX(-50%);
-          z-index: 2;
+          inset: 5px;
+          z-index: 0;
+          border-radius: 14% / 7.7%;
+          background: #c3d7e8;
+        }
+        .phone::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 3;
+          border-radius: 14.5% / 8%;
+          background: url("/lynq-iphone-mockup.png") center / 100% 100% no-repeat;
+          clip-path: inset(2px round 14.5% / 8%);
+          mix-blend-mode: multiply;
+          pointer-events: none;
         }
         .phone-screen-img {
           position: absolute;
           top: 50%;
           left: 50%;
-          width: 82%;
-          max-height: 78%;
+          z-index: 1;
+          width: 86%;
+          max-height: 82%;
           object-fit: contain;
           transform: translate(-50%, -50%);
-          border-radius: 12px;
         }
         @media (max-width: 900px) {
           .phone-scene {
             min-height: 600px !important;
           }
           .phone-stack {
-            width: 280px;
-            height: 510px;
+            --phone-width: 270px;
+            width: 390px;
+            height: 540px;
           }
           .warranty-card {
             width: 205px;
@@ -264,17 +294,27 @@ export function Lynq() {
         }
         @media (max-width: 420px) {
           .phone-stack {
-            width: 240px;
-            height: 440px;
+            --phone-width: min(240px, 70vw);
+            width: 100%;
+            height: 460px;
           }
           .phone-orbit {
-            width: 360px;
+            max-width: calc(100vw - 12px);
+            transform: rotate(30deg);
+          }
+          .phone-orbit ellipse {
+            stroke: #0050f0;
+            stroke-width: 2px;
+          }
+          .phone-screen-img {
+            width: 86%;
+            max-height: 82%;
           }
           .phone-ghost.one {
-            transform: translate(36px, -22px) rotate(5deg);
+            transform: translate(calc(-50% + 38px), calc(-50% - 18px)) rotate(5.63deg);
           }
           .phone-ghost.two {
-            transform: translate(-30px, 8px) rotate(-4deg);
+            transform: translate(calc(-50% - 34px), calc(-50% + 10px)) rotate(-4deg);
           }
         }
 
@@ -301,7 +341,7 @@ export function Lynq() {
         }
         .section-desc {
           margin: 0;
-          font-size: var(--fs-h5);
+          font-size: var(--fs-h6);
           line-height: var(--lh-h5);
           color: #555;
         }

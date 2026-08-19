@@ -22,9 +22,9 @@ export default function Home() {
         <Method />
         <ServiceIntro />
         <Possibility />
-        <Noctview />
         <Lynq />
         <BrandOperation />
+        <Noctview />
         <Closing />
         <Contact />
       </main>

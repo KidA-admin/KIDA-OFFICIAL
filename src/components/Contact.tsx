@@ -1,12 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { ChevronDown } from "lucide-react";
 import { contact } from "@/lib/i18n";
 import { useLanguage } from "./LanguageProvider";
-import { T } from "./T";
+import { T, TH } from "./T";
 
 export function Contact() {
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
   const [status, setStatus] = useState("");
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -21,7 +22,7 @@ export function Contact() {
         `이메일: ${form.get("email")}\n` +
         `연락처: ${form.get("phone")}\n` +
         `관심 영역: ${form.get("interest")}\n\n` +
-        `프로젝트 / 목표\n${form.get("project")}`,
+        `문의 내용\n${form.get("project")}`,
     );
     setStatus(t(contact.fields.status));
     window.location.href = `mailto:creative@kid-a.co.kr?subject=${subject}&body=${body}`;
@@ -36,7 +37,7 @@ export function Contact() {
         className="flex flex-col p-[110px_var(--edge)_80px] max-md:min-h-[620px] max-md:p-[80px_24px]"
         style={{ background: "linear-gradient(145deg,#fff,#eef3ff)" }}
       >
-        <h2 className="m-0 font-h1-b-72 max-md:font-h3-b-48">
+        <h2 className="contact-title m-0 font-h1-b-72 max-md:font-h3-b-48">
           <span>
             <T copy={contact.title.line1} />
           </span>
@@ -45,9 +46,7 @@ export function Contact() {
             <T copy={contact.title.line2} />
           </span>
         </h2>
-        <p className="text-[#777] mt-3">
-          <T copy={contact.desc} />
-        </p>
+        <TH copy={contact.desc} as="p" className="contact-intro" />
         <div className="grid gap-6 mt-auto max-md:mt-10">
           <div>
             <b className="block color-point">
@@ -134,16 +133,19 @@ export function Contact() {
             <label htmlFor="interest" className="font-b1-b-14">
               <T copy={contact.fields.interest} />
             </label>
-            <select id="interest" name="interest" required defaultValue="" className="field-input">
-              <option value="" disabled>
-                {t(contact.fields.interestPlaceholder)}
-              </option>
-              {contact.interests.map((interest, i) => (
-                <option key={i} value={t(interest)}>
-                  {t(interest)}
+            <div className="select-wrap">
+              <select id="interest" name="interest" required defaultValue="" className="field-input">
+                <option value="" disabled>
+                  {t(contact.fields.interestPlaceholder)}
                 </option>
-              ))}
-            </select>
+                {contact.interests.map((interest, i) => (
+                  <option key={i} value={t(interest)}>
+                    {t(interest)}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="select-arrow" aria-hidden="true" />
+            </div>
           </div>
           <div className="field full col-span-2 max-md:col-span-1">
             <label htmlFor="project" className="font-b1-b-14">
@@ -178,6 +180,21 @@ export function Contact() {
           </p>
         </form>
         <style jsx>{`
+          .contact-title {
+            display: grid;
+            gap: 10px;
+            line-height: 0.96;
+          }
+          .contact-title br {
+            display: none;
+          }
+          :global(.contact-intro) {
+            max-width: 760px;
+            margin: 30px 0 0;
+            color: #6f6f6f;
+            font-size: clamp(16px, 1.05vw, 18px);
+            line-height: 1.9;
+          }
           .field {
             display: grid;
             gap: 8px;
@@ -191,9 +208,41 @@ export function Contact() {
             outline: 0;
             transition: 0.3s;
           }
+          .field-input:hover {
+            border-color: rgba(0, 80, 240, 0.65);
+            box-shadow: 0 0 0 3px rgba(0, 80, 240, 0.06);
+          }
           .field-input:focus {
             border-color: var(--color-text-point);
             box-shadow: 0 0 0 4px rgba(0,80,240, 0.09);
+          }
+          .select-wrap {
+            position: relative;
+          }
+          .select-wrap select {
+            padding-right: 48px;
+            appearance: none;
+          }
+          .select-wrap :global(.select-arrow) {
+            position: absolute;
+            top: 50%;
+            right: 18px;
+            width: 18px;
+            height: 18px;
+            color: #333;
+            pointer-events: none;
+            transform: translateY(-50%);
+          }
+          @media (max-width: 767px) {
+            .contact-title {
+              gap: 6px;
+              line-height: 1;
+            }
+            :global(.contact-intro) {
+              margin-top: 24px;
+              font-size: 16px;
+              line-height: 1.8;
+            }
           }
         `}</style>
       </div>

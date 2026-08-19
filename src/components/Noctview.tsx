@@ -1,15 +1,72 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { noctview } from "@/lib/i18n";
 import { ServiceHead, ServiceSection} from "./ServiceCommon";
 import { Reveal } from "./Reveal";
-import { T } from "./T";
+import { T, TH } from "./T";
 import { useLanguage } from "./LanguageProvider";
 
 export function Noctview() {
   const [value, setValue] = useState(50);
+  const compareViewport = useRef<HTMLDivElement>(null);
+  const demoFrame = useRef<number | null>(null);
+  const userInteracted = useRef(false);
   const { t } = useLanguage();
+
+  useEffect(() => {
+    const node = compareViewport.current;
+    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    const points = [
+      { progress: 0, value: 50 },
+      { progress: 0.3, value: 78 },
+      { progress: 0.72, value: 22 },
+      { progress: 1, value: 50 },
+    ];
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || userInteracted.current) return;
+        observer.unobserve(entry.target);
+
+        const startedAt = performance.now();
+        const duration = 3200;
+        const animate = (now: number) => {
+          if (userInteracted.current) return;
+          const progress = Math.min((now - startedAt) / duration, 1);
+          const endIndex = points.findIndex((point) => point.progress >= progress);
+          const toIndex = endIndex === -1 ? points.length - 1 : Math.max(endIndex, 1);
+          const from = points[toIndex - 1];
+          const to = points[toIndex];
+          const localProgress = (progress - from.progress) / (to.progress - from.progress);
+          const eased = 0.5 - Math.cos(localProgress * Math.PI) / 2;
+          setValue(from.value + (to.value - from.value) * eased);
+
+          if (progress < 1) demoFrame.current = requestAnimationFrame(animate);
+        };
+
+        demoFrame.current = requestAnimationFrame(animate);
+      },
+      { threshold: 0.22 },
+    );
+
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      if (demoFrame.current !== null) cancelAnimationFrame(demoFrame.current);
+    };
+  }, []);
+
+  const stopDemo = () => {
+    userInteracted.current = true;
+    if (demoFrame.current !== null) {
+      cancelAnimationFrame(demoFrame.current);
+      demoFrame.current = null;
+    }
+  };
 
   return (
     <ServiceSection id="noctview">
@@ -23,45 +80,60 @@ export function Noctview() {
         siteLogo={noctview.siteLogo}
       />
 
-      <Reveal className="compare">
-        <img
-          className="compare-img"
-          src="/noctview-after.jpg"
-          alt="녹트뷰 보정 후 이미지"
+      <Reveal>
+        <TH
+          copy={noctview.overview}
+          as="p"
+          className="max-w-[920px] mt-[70px] mb-[10px] text-[#666] leading-[1.8] font-h6-b-16"
         />
-        <img
-          className="compare-img compare-before"
-          src="/noctview-before.jpg"
-          alt="녹트뷰 보정 전 저조도 이미지"
-          style={{ clipPath: `inset(0 ${100 - value}% 0 0)` }}
-        />
-        <span
-          className="divider"
-          style={{ left: `${value}%` }}
-          aria-hidden="true"
-        />
-        <span
-          className="handle"
-          style={{ left: `${value}%` }}
-          aria-hidden="true"
-        >
-          ⇄
-        </span>
-        <span className="label before-label" style={{ left: 20 }}>
-          <T copy={noctview.compare.before} />
-        </span>
-        <span className="label after-label" style={{ right: 20 }}>
-          <T copy={noctview.compare.after} />
-        </span>
-        <input
-          type="range"
-          min={0}
-          max={100}
-          value={value}
-          onChange={(e) => setValue(Number(e.target.value))}
-          aria-label="보정 전후 이미지 비교"
-        />
-        <style jsx>{`
+      </Reveal>
+
+      <div ref={compareViewport}>
+        <Reveal className="compare">
+          <img
+            className="compare-img"
+            src="/noctview-after.jpg"
+            alt="녹트뷰 보정 후 이미지"
+          />
+          <img
+            className="compare-img compare-before"
+            src="/noctview-before.jpg"
+            alt="녹트뷰 보정 전 저조도 이미지"
+            style={{ clipPath: `inset(0 ${100 - value}% 0 0)` }}
+          />
+          <span
+            className="divider"
+            style={{ left: `${value}%` }}
+            aria-hidden="true"
+          />
+          <span
+            className="handle"
+            style={{ left: `${value}%` }}
+            aria-hidden="true"
+          >
+            ⇄
+          </span>
+          <span className="label before-label" style={{ left: 20 }}>
+            <T copy={noctview.compare.before} />
+          </span>
+          <span className="label after-label" style={{ right: 20 }}>
+            <T copy={noctview.compare.after} />
+          </span>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            step={0.1}
+            value={value}
+            onPointerDown={stopDemo}
+            onKeyDown={stopDemo}
+            onChange={(e) => {
+              stopDemo();
+              setValue(Number(e.target.value));
+            }}
+            aria-label="보정 전후 이미지 비교"
+          />
+          <style jsx>{`
           :global(.compare) {
             position: relative;
             margin-top: 24px;
@@ -136,8 +208,9 @@ export function Noctview() {
               max-width: 100%;
             }
           }
-        `}</style>
-      </Reveal>
+          `}</style>
+        </Reveal>
+      </div>
 
       <Reveal className="how-section">
         <h3 className="how-title font-h5-sb-24 color-strong text-center m-0">

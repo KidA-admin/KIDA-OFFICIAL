@@ -14,7 +14,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="heroTitle"
-      className="relative overflow-hidden min-h-[100vh] bg-gradient-to-b from-white via-white to-[var(--action-on-primary)] max-md:min-h-0"
+      className="relative overflow-hidden min-h-[clamp(760px,100svh,1080px)] bg-gradient-to-b from-white via-white to-[var(--action-on-primary)] max-md:min-h-0"
     >
       <div
         aria-hidden
@@ -25,11 +25,10 @@ export function Hero() {
         }}
       />
       <div
-        className="relative pt-[calc(var(--header-h)+92px)] px-8 pb-10 max-md:pt-[calc(var(--header-h)+28px)] max-md:px-5 max-md:pb-0"
+        className="relative min-h-[clamp(760px,100svh,1080px)] pt-[calc(var(--header-h)+92px)] px-8 pb-10 max-md:min-h-0 max-md:pt-[calc(var(--header-h)+28px)] max-md:px-5 max-md:pb-0"
         style={{
           width: "min(1760px, 100%)",
           margin: "0 auto",
-          minHeight: "100vh",
         }}
       >
         <h1
