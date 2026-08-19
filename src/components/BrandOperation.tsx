@@ -371,7 +371,10 @@ export function BrandOperation() {
           .partner-cell {
             width: 100%;
             min-width: 0;
-            padding-inline: 8px;
+            padding: 12px 8px;
+          }
+          .partner-cell.is-active {
+            padding: 16px 10px;
           }
           .partner-cell :global(.partner-logo) {
             max-height: 40px;
@@ -389,13 +392,23 @@ export function BrandOperation() {
           .featured-brandmark :global(.brand-logo-img) {
             height: 34px;
           }
+          :global(.featured-card) {
+            background: linear-gradient(180deg, #1a1a1a 0%, #0a1a3e 60%, #0b2a7a 100%);
+          }
           .featured-body {
             padding: 32px 26px 40px;
             margin-top: -80px;
+            background: linear-gradient(
+              180deg,
+              rgba(0, 0, 0, 0) 0,
+              #0a1a3e 45%,
+              #0b2a7a 100%
+            );
           }
           .featured-bottom {
             flex-direction: column;
             align-items: flex-start;
+            border-top-color: rgba(255, 255, 255, 0.28);
           }
         }
         @media (prefers-reduced-motion: reduce) {

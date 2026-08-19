@@ -9,23 +9,41 @@ import { T, TH } from "./T";
 export function Contact() {
   const { t } = useLanguage();
   const [status, setStatus] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const subject = encodeURIComponent(
-      `[KID A 문의] ${form.get("company")} · ${form.get("interest")}`,
-    );
-    const body = encodeURIComponent(
-      `이름 / 담당자: ${form.get("name")}\n` +
-        `회사 / 브랜드: ${form.get("company")}\n` +
-        `이메일: ${form.get("email")}\n` +
-        `연락처: ${form.get("phone")}\n` +
-        `관심 영역: ${form.get("interest")}\n\n` +
-        `문의 내용\n${form.get("project")}`,
-    );
-    setStatus(t(contact.fields.status));
-    window.location.href = `mailto:creative@kid-a.co.kr?subject=${subject}&body=${body}`;
+    if (submitting) return;
+    const formEl = event.currentTarget;
+    const form = new FormData(formEl);
+    const payload = {
+      name: String(form.get("name") ?? ""),
+      company: String(form.get("company") ?? ""),
+      email: String(form.get("email") ?? ""),
+      phone: String(form.get("phone") ?? ""),
+      interest: String(form.get("interest") ?? ""),
+      project: String(form.get("project") ?? ""),
+    };
+
+    setSubmitting(true);
+    setStatus("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const { error } = await res.json().catch(() => ({ error: "" }));
+        throw new Error(error || "전송에 실패했습니다.");
+      }
+      setStatus("");
+      formEl.reset();
+    } catch (err) {
+      setStatus(err instanceof Error ? err.message : "전송에 실패했습니다.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -167,9 +185,10 @@ export function Contact() {
           </label>
           <button
             type="submit"
-            className="press col-span-2 border-0 rounded-full color-bg-point text-white py-[18px] font-b1-b-14 transition duration-300 hover:bg-[#003fc0] hover:shadow-[0_14px_34px_rgba(0,80,240,0.26)] max-md:col-span-1"
+            disabled={submitting}
+            className="press col-span-2 border-0 rounded-full color-bg-point text-white py-[18px] font-b1-b-14 transition duration-300 hover:bg-[#003fc0] hover:shadow-[0_14px_34px_rgba(0,80,240,0.26)] disabled:opacity-60 disabled:cursor-not-allowed max-md:col-span-1"
           >
-            <T copy={contact.fields.submit} />
+            {submitting ? "전송 중…" : <T copy={contact.fields.submit} />}
           </button>
           <p
             className="col-span-2 min-h-[24px] m-0 color-point font-b1-b-14 max-md:col-span-1"

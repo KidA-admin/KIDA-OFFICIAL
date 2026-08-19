@@ -285,9 +285,13 @@ export function Possibility() {
             :global(.possibility-section) {
               padding: 90px 0 110px;
             }
-            .pm-title {
-              font-size: clamp(36px, 10vw, 48px);
-              line-height: 1.08;
+            :global(.pm-title) {
+              font-size: clamp(36px, 10vw, 48px) !important;
+              line-height: 1.08 !important;
+            }
+            :global(html[lang="en"] .pm-title) {
+              font-size: clamp(22px, 6vw, 30px) !important;
+              line-height: 1.25 !important;
             }
             .pm-desc {
               margin-top: 24px;

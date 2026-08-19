@@ -49,11 +49,18 @@ export function Footer() {
             href={site.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`min-h-[66px] flex items-center justify-between px-[18px] py-[14px] border-r border-[#373737] last:border-r-0 max-md:border-r-0 max-md:border-b max-md:border-[#373737] ${
+            className={`min-h-[66px] flex items-center justify-between gap-3 px-[18px] py-[14px] border-r border-[#373737] last:border-r-0 max-md:border-r-0 max-md:border-b max-md:border-[#373737] ${
               idx === footer.sites.length - 1 ? "max-md:border-b-0" : ""
             }`}
           >
-            <span className="font-b1-b-14">{site.name}</span>
+            <Image
+              src={site.logo}
+              alt={site.name}
+              width={site.w}
+              height={site.h}
+              className={site.invert ? "invert" : ""}
+              style={{ height: "auto", maxHeight: 34, width: "auto" }}
+            />
             <i className="color-point not-italic">↗</i>
           </a>
         ))}

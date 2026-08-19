@@ -670,8 +670,8 @@ export const contact = {
     },
     submit: { kr: "문의 보내기", en: "Send Inquiry" },
     status: {
-      kr: "입력한 내용이 담긴 메일 작성 화면을 엽니다",
-      en: "Opening your email draft",
+      kr: "문의가 전송되었습니다. 곧 회신드리겠습니다.",
+      en: "Your inquiry has been sent. We'll reply shortly.",
     },
   },
   interests: [
@@ -691,11 +691,42 @@ export const footer = {
   contactCta: { kr: "문의하기", en: "Contact" },
   sitesLabel: "Our Sites",
   sites: [
-    { name: "Noctview", href: "https://www.noctview.com/" },
-    { name: "LYNQ.", href: "https://lynq.co.kr/" },
-    { name: "TSAR BOMBA", href: "https://tsarbomba.co.kr/" },
-    { name: "INGERSOLL", href: "https://ingersoll.co.kr/" },
-    { name: "TIMEHAUS", href: "https://timehaus.co.kr/" },
+    {
+      name: "LYNQ.",
+      href: "https://lynq.co.kr/",
+      logo: "/lynq-logo.svg",
+      w: 82,
+      h: 26,
+    },
+    {
+      name: "TSAR BOMBA",
+      href: "https://tsarbomba.co.kr/",
+      logo: "/tsarbomba-logo.svg",
+      w: 93,
+      h: 34,
+    },
+    {
+      name: "INGERSOLL",
+      href: "https://ingersoll.co.kr/",
+      logo: "/ingersoll-logo.svg",
+      w: 99,
+      h: 33,
+    },
+    {
+      name: "SANIDERM",
+      href: "https://smartstore.naver.com/deepskin/products/13663479141",
+      logo: "/saniderm-logo-black.svg",
+      w: 110,
+      h: 24,
+      invert: true,
+    },
+    {
+      name: "Noctview",
+      href: "https://www.noctview.com/",
+      logo: "/noctview-logo.svg",
+      w: 108,
+      h: 22,
+    },
   ],
   toTop: { kr: "맨 위로 ↑", en: "Back to top ↑" },
 };
