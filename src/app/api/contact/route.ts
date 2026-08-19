@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const INBOX = "creative@kid-a.co.kr";
 
 function escape(value: string) {
@@ -29,13 +27,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Missing fields" }, { status: 400 });
   }
 
+  const apiKey = process.env.RESEND_API_KEY;
   const domain = process.env.RESEND_EMAIL_DOMAIN;
-  if (!domain) {
+  if (!apiKey || !domain) {
     return NextResponse.json(
-      { error: "RESEND_EMAIL_DOMAIN not configured" },
+      { error: "Resend not configured" },
       { status: 500 },
     );
   }
+  const resend = new Resend(apiKey);
 
   const html = `
     <div style="font-family:Pretendard,system-ui,sans-serif;line-height:1.7;color:#111">
