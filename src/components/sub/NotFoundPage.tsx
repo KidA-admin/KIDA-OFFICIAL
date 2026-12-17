@@ -8,15 +8,14 @@ import { Lines } from "@/components/common/Lines";
 import { ChevronRight } from "@/components/common/icons";
 import { SubShell, wrap } from "./SubShell";
 
-/** 404: 큰 404 + 안내 문장 + 메인·문의하기 버튼 (회사 소개와 같은 검정 화면) */
+/** 404: 안내 문장 + 메인·문의하기 버튼 (회사 소개와 같은 검정 화면) */
 export function NotFoundPage() {
   const { t } = useLanguage();
 
   return (
     <SubShell>
       <div className={cx(wrap, "pt-[clamp(40px,14vh,156px)] pb-[clamp(24px,5vh,64px)] max-pc:pt-12 max-pc:pb-16")}>
-        <p className="text-sm font-medium tracking-body text-gray-500">404</p>
-        <h1 className="mt-4 text-about leading-[1.48] font-semibold tracking-tight text-white max-pc:mt-3 max-pc:text-2xl max-pc:leading-normal max-pc:[&_br]:hidden">
+        <h1 className="text-about leading-[1.48] font-semibold tracking-tight text-white max-pc:text-2xl max-pc:leading-normal max-pc:[&_br]:hidden">
           <Lines text={t(copy.title)} />
         </h1>
         <p className="mt-5 text-body-lg leading-[1.6] tracking-body text-gray-400 max-pc:mt-4 max-pc:text-base">
