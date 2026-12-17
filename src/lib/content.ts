@@ -65,7 +65,7 @@ export const brandSlides: BrandSlide[] = [
     key: "saniderm",
     eyebrow: "SANIDERM",
     title: { kr: "전세계 50개국이 선택한 필름 드레싱", en: "The film dressing trusted in 50 countries" },
-    cta: { kr: "공식몰 바로가기", en: "Visit Official Store" },
+    cta: { kr: "스토어 바로가기", en: "Visit Store" },
     url: "https://smartstore.naver.com/deepskin",
     video: "/hero/saniderm.mp4",
     poster: "/hero/saniderm.jpg",
