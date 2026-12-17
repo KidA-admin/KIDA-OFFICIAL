@@ -73,9 +73,10 @@ export async function POST(request: Request) {
   const resend = new Resend(apiKey);
 
   const html = `
-    <div style="font-family:Pretendard,system-ui,sans-serif;line-height:1.7;color:#111">
+    <div style="max-width:640px;font-family:Pretendard,system-ui,sans-serif;line-height:1.7;color:#111;overflow-wrap:anywhere;word-break:break-word">
       <h2 style="margin:0 0 16px">새 문의가 도착했습니다</h2>
-      <table cellpadding="6" style="border-collapse:collapse;font-size:14px">
+      <table cellpadding="6" style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px">
+        <colgroup><col style="width:110px"><col></colgroup>
         <tr><td style="color:#777">이름 / 담당자</td><td><b>${escape(name)}</b></td></tr>
         <tr><td style="color:#777">회사 / 브랜드</td><td>${escape(company)}</td></tr>
         <tr><td style="color:#777">이메일</td><td><a href="mailto:${escape(email)}">${escape(email)}</a></td></tr>
