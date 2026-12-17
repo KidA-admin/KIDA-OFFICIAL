@@ -26,7 +26,8 @@ export function SubShell({
   current,
   children,
 }: {
-  current: "about" | "contact";
+  /** 현재 페이지 (헤더 밑줄 표시). 404 등은 생략 */
+  current?: "about" | "contact";
   children: React.ReactNode;
 }) {
   const { t } = useLanguage();

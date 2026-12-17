@@ -215,6 +215,18 @@ export const contact = {
 
 /* ───────── 회사 정보 ───────── */
 
+/* ───────── 404 ───────── */
+
+export const notFound = {
+  title: { kr: "요청하신 페이지를 \n찾을 수 없습니다.", en: "We couldn’t find \nthe page you’re looking for." },
+  body: {
+    kr: "주소가 잘못 입력되었거나, 페이지가 이동 또는 삭제되었을 수 있습니다.",
+    en: "The address may be incorrect, or the page may have been moved or removed.",
+  },
+  home: { kr: "메인으로 가기", en: "Go to home" },
+  contact: { kr: "문의하기", en: "Contact us" },
+} satisfies Record<string, Copy>;
+
 export const company = {
   email: "creative@kid-a.co.kr",
   tel: "070-5222-2335",
