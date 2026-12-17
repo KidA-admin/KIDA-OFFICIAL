@@ -48,9 +48,10 @@ export const baseMetadata: Metadata = {
   publisher: "키드에이 주식회사",
   formatDetection: { telephone: false, email: false, address: false },
   robots: { index: true, follow: true },
-  // 검색엔진 소유 확인 (구글 서치 콘솔 · URL 접두어 https://www.kid-a.co.kr)
+  // 검색엔진 소유 확인 (구글 서치 콘솔 · 네이버 서치어드바이저, https://www.kid-a.co.kr)
   verification: {
     google: "fhfBenBSttZCXLrzFGioWrL2i3UF8nii7mIPiG65wzg",
+    other: { "naver-site-verification": "7e07b8cf58babc819ae6436c0ec00f6abc0b5c98" },
   },
   icons: {
     icon: [
