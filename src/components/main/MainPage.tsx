@@ -506,7 +506,7 @@ export function MainPage() {
                       alt={s.logo.alt}
                       className={cx(
                         "block transition-[filter] duration-600 max-pc:h-auto max-pc:max-h-6.75 max-pc:w-auto max-pc:max-w-17.5",
-                        dark && "[filter:brightness(0)_invert(1)_opacity(.9)]",
+                        dark && "filter-[brightness(0)_invert(1)_opacity(.9)]",
                       )}
                     />
                     {on && (
@@ -551,7 +551,7 @@ export function MainPage() {
                   "absolute top-[47.6%] left-1/2 -translate-x-1/2 [transition:opacity_.7s_ease,translate_1s_var(--ease-soft),scale_1s_var(--ease-soft)] max-pc:top-[46%]",
                   c.intro.cls === "lq" ? "w-82.5 max-w-[30%] max-pc:max-w-[40%]" : c.intro.cls === "nv" ? "w-100 max-w-[34%] max-pc:max-w-[46%]" : "w-121.25 max-w-[42%] max-pc:max-w-[56%]",
                   on && stage.play
-                    ? "-translate-y-[58%] scale-98 opacity-0"
+                    ? "translate-y-[-58%] scale-98 opacity-0"
                     : on
                       ? "-translate-y-1/2 scale-100 opacity-100"
                       : "-translate-y-1/2 scale-95 opacity-0",
