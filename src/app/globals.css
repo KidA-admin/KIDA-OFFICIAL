@@ -1,334 +1,113 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans:
-    Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
-  --font-mono: Consolas, "SF Mono", ui-monospace, monospace;
-
-  --spacing-s1: 4px;
-  --spacing-s2: 8px;
-  --spacing-s3: 12px;
-  --spacing-s4: 16px;
-  --spacing-s5: 24px;
-  --spacing-s6: 32px;
-  --spacing-s7: 48px;
-  --spacing-s8: 64px;
-  --spacing-s9: 96px;
-  --spacing-s10: 128px;
-
-  --radius-primary: 2px;
-}
-
-:root {
-  /* Color · Text */
-  --color-text-point: #0050f0;
-  --color-text-strong: #111111;
-  --color-text-secondary: #707070;
-  --color-text-muted: #828282;
-
-  /* Color · Surface */
-  --surface-bg: #ffffff;
-
-  /* Color · Action */
-  --action-primary: #444444;
-  --action-on-primary: #f1f1ef;
-
-  /* Color · Border */
-  --border-default: #d9d9d9;
-  --border-strong: #cfcbc3;
-
-  /* Color · Gradient (source of truth: Figma) */
-  --gradient-bk: linear-gradient(
-    to right,
-    rgba(17, 17, 17, 1) 0%,
-    rgba(17, 17, 17, 0) 100%
-  );
-  --gradient-bk2: linear-gradient(
-    to right,
-    rgba(17, 17, 17, 0) 0%,
-    rgba(17, 17, 17, 1) 100%
-  );
-  --gradient-w: linear-gradient(
-    to right,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  --gradient-point: linear-gradient(
-    to right,
-    rgba(0, 80, 240, 0.2) 0%,
-    rgba(0, 80, 240, 0) 100%
-  );
-  --gradient-r-point: radial-gradient(
-    circle at center,
-    rgba(0, 80, 240, 0.3) 0%,
-    rgba(0, 80, 240, 0) 100%
-  );
-  --gradient-r2-point: radial-gradient(
-    circle at center,
-    rgba(0, 80, 240, 0.1) 0%,
-    rgba(0, 80, 240, 0) 100%
-  );
-
-  /* Spacing · Base unit 4px */
-  --s1: 4px;
-  --s2: 8px;
-  --s3: 12px;
-  --s4: 16px;
-  --s5: 24px;
-  --s6: 32px;
-  --s7: 48px;
-  --s8: 64px;
-  --s9: 96px;
-  --s10: 128px;
-
-  /* Layout · Fluid edge, fixed content max */
-  --content-max: 1360px;
-  --edge: clamp(20px, 5vw, 80px);
-  --section-y: clamp(96px, 10vw, 128px);
-  --grid-cols: 12;
-  --gutter: 8px;
-  --hairline: 1px;
-  --radius: 2px;
-
-  /*
-   * Typography · Figma-native names (group + index + weight + size)
-   * Values encoded as `<size> / <line-height-%>` from Figma.
-   * Weight letters: b=700, sb=600, m=500, r=400.
-   * Each token exposes composite --font-* (font shorthand) plus split
-   * --fs-* / --lh-* / --fw-* helpers.
-   */
-
-  /* Heading */
-  --fs-h1: 72px;      --lh-h1: 0.9;   --fw-h1: 700;
-  --fs-h2: 64px;      --lh-h2: 1.2;   --fw-h2: 700;
-  --fs-h3: 48px;      --lh-h3: 1.2;   --fw-h3: 700;
-  --fs-h4: 32px;      --lh-h4: 1.3;   --fw-h4: 700;
-  --fs-h5: 24px;      --lh-h5: 1.3;   --fw-h5: 600;
-  --fs-h6: 16px;      --lh-h6: 1.2;   --fw-h6: 700;
-  --fs-h7: 16px;      --lh-h7: 1.3;   --fw-h7: 500;
-
-  --font-h1-b-72: var(--fw-h1) var(--fs-h1)/var(--lh-h1) var(--font-sans);
-  --font-h2-b-64: var(--fw-h2) var(--fs-h2)/var(--lh-h2) var(--font-sans);
-  --font-h3-b-48: var(--fw-h3) var(--fs-h3)/var(--lh-h3) var(--font-sans);
-  --font-h4-b-32: var(--fw-h4) var(--fs-h4)/var(--lh-h4) var(--font-sans);
-  --font-h5-sb-24: var(--fw-h5) var(--fs-h5)/var(--lh-h5) var(--font-sans);
-  --font-h6-b-16: var(--fw-h6) var(--fs-h6)/var(--lh-h6) var(--font-sans);
-  --font-h7-m-16: var(--fw-h7) var(--fs-h7)/var(--lh-h7) var(--font-sans);
-
-  /* Body */
-  --fs-b1: 14px;      --lh-b1: 1.2;   --fw-b1: 700;
-  --fs-b2: 14px;      --lh-b2: 1.2;   --fw-b2: 500;
-  --fs-b3: 14px;      --lh-b3: 1.2;   --fw-b3: 400;
-  --fs-b4: 13px;      --lh-b4: 1.44;  --fw-b4: 400;
-
-  --font-b1-b-14: var(--fw-b1) var(--fs-b1)/var(--lh-b1) var(--font-sans);
-  --font-b2-m-14: var(--fw-b2) var(--fs-b2)/var(--lh-b2) var(--font-sans);
-  --font-b3-r-14: var(--fw-b3) var(--fs-b3)/var(--lh-b3) var(--font-sans);
-  --font-b4-r-13: var(--fw-b4) var(--fs-b4)/var(--lh-b4) var(--font-sans);
-
-  /* Small */
-  --fs-s1: 12px;      --lh-s1: 1.2;   --fw-s1: 700;
-  --fs-s2: 12px;      --lh-s2: 1.2;   --fw-s2: 500;
-  --fs-s3: 12px;      --lh-s3: 1.2;   --fw-s3: 400;
-  --fs-s4: 10px;      --lh-s4: 1.2;   --fw-s4: 500;
-
-  --font-s1-b-12: var(--fw-s1) var(--fs-s1)/var(--lh-s1) var(--font-sans);
-  --font-s2-m-12: var(--fw-s2) var(--fs-s2)/var(--lh-s2) var(--font-sans);
-  --font-s3-r-12: var(--fw-s3) var(--fs-s3)/var(--lh-s3) var(--font-sans);
-  --font-s4-m-10: var(--fw-s4) var(--fs-s4)/var(--lh-s4) var(--font-sans);
-
-  /* Implementation helpers */
-  --header-h: 76px;
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-* {
-  box-sizing: border-box;
-  letter-spacing: normal;
-}
-
-html {
-  scroll-behavior: smooth;
-  background: var(--surface-bg);
-  overflow-x: clip;
-}
-
-body {
-  margin: 0;
-  min-width: 320px;
-  color: var(--color-text-strong);
-  background: var(--surface-bg);
-  font-family: var(--font-sans);
-  font-size: var(--fs-b3);
-  line-height: var(--lh-b3);
-  font-weight: var(--fw-b3);
-  word-break: keep-all;
-  overflow-wrap: break-word;
-  overflow-x: clip;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  word-break: keep-all;
-  overflow-wrap: normal;
-  text-wrap: balance;
-}
-
-p,
-li,
-dd {
-  word-break: keep-all;
-  overflow-wrap: break-word;
-  text-wrap: pretty;
-}
-
-body.is-menu-open {
-  overflow: hidden;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-button {
-  cursor: pointer;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-text-point);
-  outline-offset: 4px;
-}
-
 /*
- * Color utilities · Figma-native names as Tailwind v4 utilities.
- * `--color-*` deliberately NOT registered in @theme to avoid double-prefixed
- * auto-generated utilities (e.g. `text-text-point`). Use these instead.
+ * KID A 디자인 토큰
+ * 화면에서는 가능한 한 이 토큰 이름으로 쓴다. (예: bg-night, text-gray-300, border-line, shadow-dropdown)
  */
+@theme {
+  /* ───── 글꼴 ───── */
+  --font-sans:
+    Pretendard, "Pretendard Variable", -apple-system, "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
 
-/* Text color */
-@utility color-point { color: var(--color-text-point); }
-@utility color-strong { color: var(--color-text-strong); }
-@utility color-secondary { color: var(--color-text-secondary); }
-@utility color-muted { color: var(--color-text-muted); }
-@utility color-on-primary { color: var(--action-on-primary); }
+  /* ───── 반응형: 900px 이하 = 모바일. 데스크톱 기준으로 쓰고 모바일은 max-pc: 로 덮어쓴다 ───── */
+  --breakpoint-pc: 56.3125rem; /* 901px */
 
-/* Surface / background */
-@utility color-bg-surface { background-color: var(--surface-bg); }
-@utility color-bg-action-primary { background-color: var(--action-primary); }
-@utility color-bg-action-on-primary { background-color: var(--action-on-primary); }
-@utility color-bg-point { background-color: var(--color-text-point); }
+  /* ───── 색: 바탕 ───── */
+  --color-night: #111111; /* 검정 화면 바탕, 검정 헤더, 흰 버튼 위 글자 */
+  --color-night-deep: #060606; /* 테크 솔루션 배경 */
+  --color-panel: #1e1e1e; /* 어두운 화면 위 떠 있는 상자 (언어 목록, 동의 안내) */
+  --color-fog: #d9d9d9; /* 영상이 뜨기 전 히어로 바탕 */
+  --color-surface-subtle: #f6f6f6; /* 밝은 표 머리 */
+  --color-surface-hover: #f2f2f2; /* 밝은 목록·버튼 호버, 지도 로딩 바탕 */
 
-/* Border color */
-@utility color-border-default { border-color: var(--border-default); }
-@utility color-border-strong { border-color: var(--border-strong); }
-@utility color-border-point { border-color: var(--color-text-point); }
+  /* ───── 색: 글자 ───── */
+  --color-ink: #1d1d1d; /* 흰 화면 기본 글자 */
 
-/* Service carousel 3D — size variables (desktop → mobile via media query) */
-.hero-service-carousel {
-  right: 32px;
+  /* 회색 단계 (Tailwind 기본 gray 대신, 숫자가 클수록 어둡다) */
+  --color-gray-*: initial;
+  --color-gray-300: #cfcfcf; /* 어두운 화면 보조 글자 (주소, 연락처, 동의 문구) */
+  --color-gray-350: #bdbdbd; /* 어두운 메뉴의 흐린 항목 */
+  --color-gray-400: #a6a6a6; /* 흐린 링크·안내 글 */
+  --color-gray-500: #8a8a8a; /* 작은 라벨, 필수 표시(*) */
+  --color-gray-600: #6f6f6f; /* 비활성 메뉴, 입력 안내 문구(placeholder) */
+  --color-gray-700: #4a4a4a; /* 밝은 목록 기본 글자 */
+  --color-gray-800: #3a3a3a; /* 개인정보처리방침 본문 */
+
+  /* ───── 색: 선 ───── */
+  --color-line: #ececec; /* 밝은 구분선·표 테두리 */
+  --color-line-dark: #262626; /* 어두운 구분선 */
+
+  /* ───── 색: 상태 ───── */
+  --color-danger: #ff6b5e; /* 오류 테두리 */
+  --color-danger-soft: #ff8a80; /* 오류 문구 */
+
+  /* ───── 글자 크기 (기본 text-sm 14 / base 16 / lg 18 / xl 20 / 2xl 24 와 함께 쓴다) ───── */
+  --text-caption: 13px; /* 오류·안내·작은 라벨 */
+  --text-label: 15px; /* 메뉴, 입력칸 라벨 */
+  --text-body-lg: 17px;
+  --text-display: clamp(26px, 1.875vw, 36px); /* 브랜드·서비스 이름 */
+  --text-display-sub: clamp(18px, 1.25vw, 24px); /* 서비스 한 줄 소개 */
+  --text-hero-lead: clamp(13px, 0.885vw, 17px); /* 브랜드 한 줄 소개 */
+  --text-link: clamp(14px, 0.937vw, 18px); /* '바로가기' 링크 */
+  --text-desc: clamp(13px, 0.833vw, 16px); /* 서비스 설명 */
+  --text-about: clamp(26px, 2.4vw, 46px); /* 회사 소개 큰 문장 */
+
+  /* ───── 그림자 ───── */
+  --shadow-dropdown: 0 10px 28px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  --shadow-dropdown-dark: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 24px 80px rgba(0, 0, 0, 0.4);
+  --shadow-card-mobile: 0 14px 40px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 30px 80px rgba(0, 0, 0, 0.45);
+
+  /* ───── 전환 곡선 ───── */
+  --ease-swift: cubic-bezier(0.65, 0, 0.35, 1); /* 밑줄 */
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1); /* 등장·메뉴 */
+  --ease-roll: cubic-bezier(0.25, 0.9, 0.25, 1); /* 글자 굴리기 */
+  --ease-std: cubic-bezier(0.4, 0, 0.2, 1); /* 인디케이터 늘어남 */
+
+  /* 자간: 제목류 -.02em, 본문·링크 -.01em */
+  --tracking-heading: -0.02em;
+  --tracking-body: -0.01em;
 }
 
-.service-carousel-3d {
-  --card-w: clamp(360px, 48vw, 810px);
-  --card-h: clamp(240px, 32vw, 540px);
-  --card-gap: 40px;
-}
+/* 모바일이면서 화면 높이가 낮을 때 (가로로 눕힌 폰 등) */
+@custom-variant mo-short (@media (width < 56.3125rem) and (height <= 700px));
 
-@media (max-width: 767px) {
-  .service-carousel-3d {
-    --card-w: min(520px, calc(100vw - 40px));
-    --card-h: min(346px, calc(66.667vw - 26.667px));
-    --card-gap: 20px;
+@layer base {
+  /* 시안은 브라우저 기본 줄 간격(normal)을 기준으로 잡혀 있음 (Tailwind 기본값 1.5 대신) */
+  html,
+  :host {
+    line-height: normal;
+  }
+  body {
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 }
 
-/* Gradient (background image) */
-@utility color-bg-gradient-bk { background-image: var(--gradient-bk); }
-@utility color-bg-gradient-bk2 { background-image: var(--gradient-bk2); }
-@utility color-bg-gradient-w { background-image: var(--gradient-w); }
-@utility color-bg-gradient-point { background-image: var(--gradient-point); }
-@utility color-bg-gradient-r-point { background-image: var(--gradient-r-point); }
-@utility color-bg-gradient-r2-point { background-image: var(--gradient-r2-point); }
-
 /*
- * Typography utilities · Figma-native names.
- * Individual font-size / line-height / font-weight declarations —
- * shorthand `font:` with CSS vars is silently dropped by some browsers
- * when the parser can't validate the composed value at parse time.
+ * 페이지 간 전환 (메인 ↔ 회사 소개·문의하기).
+ * 두 화면은 루트 레이아웃이 달라 새로 불러오는 이동이라, 브라우저의 문서 간 View Transition 으로
+ * 흰 배경 → 검정 배경을 서서히 바꾸고, 로고(site-logo)는 제자리에서 검정 → 흰색으로 교차한다.
+ * 지원하지 않는 브라우저(Firefox 등)는 지금처럼 바로 바뀐다. 움직임 줄이기 설정이면 끈다.
  */
-@utility font-h1-b-72 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: var(--fw-h1); }
-@utility font-h2-b-64 { font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: var(--fw-h2); }
-@utility font-h3-b-48 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: var(--fw-h3); }
-@utility font-h4-b-32 { font-size: var(--fs-h4); line-height: var(--lh-h4); font-weight: var(--fw-h4); }
-@utility font-h5-sb-24 { font-size: var(--fs-h5); line-height: var(--lh-h5); font-weight: var(--fw-h5); }
-@utility font-h6-b-16 { font-size: var(--fs-h6); line-height: var(--lh-h6); font-weight: var(--fw-h6); }
-@utility font-h7-m-16 { font-size: var(--fs-h7); line-height: var(--lh-h7); font-weight: var(--fw-h7); }
-
-@utility font-b1-b-14 { font-size: var(--fs-b1); line-height: var(--lh-b1); font-weight: var(--fw-b1); }
-@utility font-b2-m-14 { font-size: var(--fs-b2); line-height: var(--lh-b2); font-weight: var(--fw-b2); }
-@utility font-b3-r-14 { font-size: var(--fs-b3); line-height: var(--lh-b3); font-weight: var(--fw-b3); }
-@utility font-b4-r-13 { font-size: var(--fs-b4); line-height: var(--lh-b4); font-weight: var(--fw-b4); }
-
-@utility font-s1-b-12 { font-size: var(--fs-s1); line-height: var(--lh-s1); font-weight: var(--fw-s1); }
-@utility font-s2-m-12 { font-size: var(--fs-s2); line-height: var(--lh-s2); font-weight: var(--fw-s2); }
-@utility font-s3-r-12 { font-size: var(--fs-s3); line-height: var(--lh-s3); font-weight: var(--fw-s3); }
-@utility font-s4-m-10 { font-size: var(--fs-s4); line-height: var(--lh-s4); font-weight: var(--fw-s4); }
-
-.wrap {
-  width: min(var(--content-max), calc(100% - var(--edge) * 2));
-  margin-inline: auto;
-}
-
-.accent {
-  color: var(--color-text-point);
-}
-
-.hairline {
-  border-top: var(--hairline) solid var(--border-default);
-}
-
-.section-kicker {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  font-size: var(--fs-s1);
-  line-height: var(--lh-s1);
-  font-weight: var(--fw-s1);
-  color: var(--color-text-point);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.section-kicker span {
-  color: var(--color-text-muted);
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(34px);
-  transition:
-    opacity 0.8s var(--ease),
-    transform 0.9s var(--ease);
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-.press:active {
-  transform: scale(0.96);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0.35s;
+    animation-timing-function: var(--ease-soft);
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.35s;
+    animation-timing-function: var(--ease-soft);
   }
 }
