@@ -51,7 +51,7 @@ export const baseMetadata: Metadata = {
   // 검색엔진 소유 확인 (구글 서치 콘솔 · 네이버 서치어드바이저, https://www.kid-a.co.kr)
   verification: {
     google: "fhfBenBSttZCXLrzFGioWrL2i3UF8nii7mIPiG65wzg",
-    other: { "naver-site-verification": "7e07b8cf58babc819ae6436c0ec00f6abc0b5c98" },
+    other: { "naver-site-verification": "2f3b9ca74e0c1734a93f9034a3453e9ad5b1a184" },
   },
   icons: {
     icon: [
