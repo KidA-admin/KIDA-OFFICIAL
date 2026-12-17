@@ -73,7 +73,7 @@ export function ContactPage() {
     if (bad[key] || key === "interest" || key === "agree") check(key, next);
   };
 
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const honeypot = new FormData(e.currentTarget).get(HONEYPOT_FIELD);
     const nextBad = Object.fromEntries(ORDER.map((k) => [k, !isValid(k, v)]));
@@ -200,7 +200,7 @@ export function ContactPage() {
               className="mt-[clamp(12px,2vh,22px)] grid grid-cols-2 gap-x-4 gap-y-[clamp(20px,2.5vh,26px)] max-pc:mt-5.5 max-pc:grid-cols-1 max-pc:gap-4.5"
             >
               {/* 봇 차단용 숨은 칸: 사람에게는 보이지 않고, 채워져 오면 서버가 버린다 */}
-              <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+              <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
                 <label htmlFor={HONEYPOT_FIELD}>Website</label>
                 <input id={HONEYPOT_FIELD} name={HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
               </div>
