@@ -122,7 +122,11 @@ export function SubShell({
             className="absolute top-1.25 left-2.5 h-11 w-22.25 max-pc:top-1 max-pc:left-2 max-pc:h-8.75 max-pc:w-17.75"
           />
         </Link>
-        <nav aria-label="사업" className="absolute top-1/2 left-1/2 flex -translate-1/2 gap-7 max-pc:hidden">
+        {/* 브랜드 운영 / 테크 솔루션 탭 (모바일: 메인처럼 헤더 아래 한 줄로 고정) */}
+        <nav
+          aria-label="사업"
+          className="absolute top-1/2 left-1/2 flex -translate-1/2 gap-7 max-pc:inset-x-0 max-pc:top-14 max-pc:h-11 max-pc:translate-0 max-pc:items-center max-pc:justify-center max-pc:border-b max-pc:border-line-dark max-pc:bg-night"
+        >
           {[
             { href: "/", label: t(nav.brand) },
             { href: "/#tech", label: t(nav.tech) },
@@ -131,7 +135,7 @@ export function SubShell({
               key={l.href}
               href={l.href}
               aria-label={l.label}
-              className="group py-1.5 text-label font-semibold tracking-normal text-gray-600 transition-colors duration-300 hover:text-white"
+              className="group py-1.5 text-label font-semibold tracking-normal text-gray-600 transition-colors duration-300 hover:text-white max-pc:text-sm"
             >
               <RollText text={l.label} />
             </Link>
@@ -158,16 +162,14 @@ export function SubShell({
         onClose={closeMenu}
         dark
         items={[
-          { href: "/", label: t(nav.brand) },
-          { href: "/#tech", label: t(nav.tech) },
           { href: "/about", label: t(nav.about), current: current === "about" },
           { href: "/contact", label: t(nav.contact), current: current === "contact" },
         ]}
       />
 
-      <div ref={fitRef} id={FIT_ID} suppressHydrationWarning className="pc:flex pc:min-h-0 pc:flex-1 pc:flex-col">
-        <main ref={mainRef} className="flex-1 pc:shrink-0">{children}</main>
-        <footer ref={footerRef} id={FIT_FOOTER_ID} className="flex-none pb-24 max-pc:pb-12 pc:pb-[clamp(24px,8.7vh,96px)]">
+      <div ref={fitRef} id={FIT_ID} suppressHydrationWarning className="flex flex-1 flex-col pc:min-h-0 max-pc:pt-11">
+        <main ref={mainRef} className="flex-1 shrink-0">{children}</main>
+        <footer ref={footerRef} id={FIT_FOOTER_ID} className="flex-none pb-24 max-pc:pb-[calc(40px+env(safe-area-inset-bottom))] pc:pb-[clamp(24px,8.7vh,96px)]">
           <div
             className={cx(
               wrap,

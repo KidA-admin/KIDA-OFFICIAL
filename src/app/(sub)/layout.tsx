@@ -20,7 +20,7 @@ export default async function SubLayout({ children }: { children: React.ReactNod
         <link rel="stylesheet" href={PRETENDARD_CSS} />
       </head>
       <body
-        className="flex min-h-screen flex-col bg-night font-sans break-keep text-white pc:h-full pc:min-h-0 pc:overflow-hidden"
+        className="flex min-h-svh flex-col bg-night font-sans break-keep text-white pc:h-full pc:min-h-0 pc:overflow-hidden"
         suppressHydrationWarning
       >
         <LanguageProvider initialLang={lang}>{children}</LanguageProvider>
