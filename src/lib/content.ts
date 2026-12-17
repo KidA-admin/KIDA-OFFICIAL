@@ -43,7 +43,7 @@ export const brandSlides: BrandSlide[] = [
     key: "ingersoll",
     eyebrow: "Ingersoll",
     title: { kr: "1892년 미국에서 시작된 헤리티지", en: "An American heritage since 1892" },
-    cta: { kr: "잉거솔 바로가기", en: "Visit Ingersoll" },
+    cta: { kr: "잉거솔 공식몰 바로가기", en: "Visit Ingersoll Official Store" },
     url: "https://ingersoll.kr/",
     video: "/hero/ingersoll.mp4",
     poster: "/hero/ingersoll.jpg",
