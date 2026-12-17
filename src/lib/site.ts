@@ -76,7 +76,7 @@ export const organizationJsonLd = {
   telephone: "+82-70-5222-2335",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "강동대로53길 22",
+    streetAddress: "강동대로53길 22, 401호",
     addressLocality: "강동구",
     addressRegion: "서울특별시",
     postalCode: "05408",

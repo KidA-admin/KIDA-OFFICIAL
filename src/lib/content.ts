@@ -218,10 +218,10 @@ export const contact = {
 export const company = {
   email: "creative@kid-a.co.kr",
   tel: "070-5222-2335",
-  address: { kr: "서울 강동구 강동대로53길 22 (05408)", en: "22, Gangdong-daero 53-gil, Gangdong-gu, Seoul (05408)" },
+  address: { kr: "서울 강동구 강동대로53길 22, 401호 (05408)", en: "#401, 22, Gangdong-daero 53-gil, Gangdong-gu, Seoul (05408)" },
   mapTitle: {
     kr: "키드에이 위치 지도 (구글 지도): 서울 강동구 강동대로53길 22, 두울빌딩 401호",
-    en: "Map to Kid A (Google Maps): 22, Gangdong-daero 53-gil, Gangdong-gu, Seoul",
+    en: "Map to Kid A (Google Maps): #401, 22, Gangdong-daero 53-gil, Gangdong-gu, Seoul",
   },
   mapSrc:
     "https://www.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%8F%99%EA%B5%AC%20%EA%B0%95%EB%8F%99%EB%8C%80%EB%A1%9C53%EA%B8%B8%2022%20%EB%91%90%EC%9A%B8%EB%B9%8C%EB%94%A9&hl=ko&z=16&output=embed",
