@@ -225,5 +225,5 @@ export const company = {
   },
   mapSrc:
     "https://www.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%8F%99%EA%B5%AC%20%EA%B0%95%EB%8F%99%EB%8C%80%EB%A1%9C53%EA%B8%B8%2022%20%EB%91%90%EC%9A%B8%EB%B9%8C%EB%94%A9&hl=ko&z=16&output=embed",
-  copyright: "© 2026 KID A. All Rights Reserved.",
+  copyright: "© 2026 KID A Co., Ltd. All Rights Reserved.",
 };
