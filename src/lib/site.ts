@@ -12,8 +12,12 @@ export const PRETENDARD_CSS =
 const description =
   "키드에이는 데이터와 시장 현상을 기반으로 문제와 기회를 발견하고, 자체 솔루션을 개발하거나 해외 브랜드를 국내에 도입해 운영합니다. TSAR BOMBA · INGERSOLL · HENSON SHAVING · SANIDERM · SHOFINS · LYNQ · NOCTVIEW";
 
-/** 링크 공유 미리보기 이미지 (public/og.png, 1200×630) */
-const ogImage = { url: "/og.png", width: 1200, height: 630, alt: "KID A" };
+/**
+ * 링크 공유 미리보기 이미지 (public/og.png, 1200×630).
+ * 카카오 등은 이미지 주소별로 오래 저장해 두므로, 이미지를 바꾸면 v 값을 올려 새 주소로 인식하게 한다.
+ */
+const OG_VERSION = 2;
+const ogImage = { url: `/og.png?v=${OG_VERSION}`, width: 1200, height: 630, alt: "KID A" };
 
 /**
  * 페이지별 메타데이터. openGraph·twitter 는 하위 페이지에서 통째로 덮어써지므로
