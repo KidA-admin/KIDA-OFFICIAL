@@ -31,7 +31,7 @@ export const brandSlides: BrandSlide[] = [
   {
     key: "tsarbomba",
     eyebrow: "TSAR BOMBA",
-    title: { kr: "전 세계 500만 명 이상이 선택한 브랜드", en: "The brand chosen by over 5 million people worldwide" },
+    title: { kr: "전 세계 500만 명 이상이 선택한 브랜드", en: "Chosen by over 5 million people worldwide" },
     cta: { kr: "차르봄바 바로가기", en: "Visit TSAR BOMBA" },
     url: "https://tsarbomba.co.kr/",
     video: "/hero/tsarbomba.mp4",
@@ -100,7 +100,7 @@ export const techChapters: TechChapter[] = [
     title: { kr: "해외 구매대행,\n전 세계 쇼핑을 한곳에", en: "Global shopping,\nall in one place" },
     desc: {
       kr: "조마샵, 이베이, 라쿠텐 등 다양한 쇼핑몰의 상품을 \n원화로 바로 결제하고, 현지 주문부터 국내 배송까지 \n한 화면에서 확인하세요.",
-      en: "Buy from Jomashop, eBay, Rakuten and more, \npay in KRW, and track everything from overseas order \nto domestic delivery on one screen.",
+      en: "Buy from Jomashop, eBay, Rakuten and more, \npay in KRW, and track every step from overseas order \nto delivery in Korea on one screen.",
     },
     cta: { kr: "쇼핀즈 바로가기", en: "Visit SHOFINS" },
     url: "https://www.shofins.com/",
@@ -127,7 +127,7 @@ export const techChapters: TechChapter[] = [
   {
     key: "noctview",
     name: "Noctview",
-    title: { kr: "빛은 번져도,\n순간은 선명하게", en: "Light may blur,\nthe moment stays sharp" },
+    title: { kr: "빛은 번져도,\n순간은 선명하게", en: "Even as light blurs,\nthe moment stays sharp" },
     desc: {
       kr: "사진과 영상 속 빛 번짐과 노이즈를 줄이고, \n어둠과 역광에 가려진 원본의 디테일을 \nAI로 자연스럽게 되살립니다.",
       en: "Reduce glare and noise in photos and videos, \nand let AI naturally restore the details \nhidden by darkness and backlight.",
@@ -146,7 +146,7 @@ export const techChapters: TechChapter[] = [
 export const about = {
   title: {
     kr: "키드에이는 데이터와 시장 현상을 기반으로 문제와 \n기회를 발견하고, 이를 바탕으로 자체 솔루션을 \n개발하거나 해외 브랜드를 국내에 도입해 운영합니다.",
-    en: "Kid A finds problems and opportunities in data \nand market signals, then builds its own solutions \nor brings global brands to Korea and runs them.",
+    en: "Kid A uncovers problems and opportunities in data \nand market signals, then builds its own solutions \nor brings global brands to Korea and runs them.",
   },
   brandLinks: [
     { name: "TSAR BOMBA", url: "https://tsarbomba.co.kr/" },
@@ -199,7 +199,7 @@ export const contact = {
     { dt: { kr: "보유 기간", en: "Retention" }, dd: { kr: "문의 처리 완료 후 1년", en: "1 year after the inquiry is resolved" } },
   ],
   refuseTitle: { kr: "동의 거부", en: "Right to refuse" },
-  refuseBefore: { kr: "동의하지 않으실 수 있으며, 이 경우 문의 접수가 어렵습니다. 자세한 내용은 ", en: "You may refuse, but we will not be able to receive your inquiry. See our " },
+  refuseBefore: { kr: "동의하지 않으실 수 있으며, 이 경우 문의 접수가 어렵습니다. 자세한 내용은 ", en: "You may decline, but we will not be able to process your inquiry without it. See our " },
   refuseLink: { kr: "개인정보처리방침", en: "Privacy Policy" },
   refuseAfter: { kr: "을 확인해 주세요.", en: " for details." },
   send: { kr: "문의 보내기", en: "Send inquiry" },
@@ -209,7 +209,7 @@ export const contact = {
     en: "We couldn't send your inquiry. Please try again later or email creative@kid-a.co.kr.",
   },
   doneTitle: { kr: "문의를 남겨주셔서 감사합니다.", en: "Thank you for your inquiry." },
-  doneBody: { kr: "확인 후 남겨주신 연락처로 답변드리겠습니다.", en: "We'll review it and get back to you soon." },
+  doneBody: { kr: "확인 후 남겨주신 연락처로 답변드리겠습니다.", en: "We'll review it and get back to you shortly." },
   again: { kr: "새 문의 작성하기", en: "Write a new inquiry" },
 };
 
